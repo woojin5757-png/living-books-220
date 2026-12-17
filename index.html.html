@@ -1,0 +1,3669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="살아있는 책 220" />
+  <title>샬롯 메이슨 살아있는 책 220선 | 송파·강남·서초 도서관 (8~9세)</title>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --parchment: #F2EDE2;
+      --ink: #22201C;
+      --muted: #696259;
+      --border: #E5DEC9;
+      --forest: #2D5A3D;
+      --forest-dark: #1E3F2A;
+      --gold: #B8860B;
+      --gold-soft: #FDF6E3;
+      --songpa-bg: #E7F5EE;
+      --songpa-tx: #145A3E;
+      --songpa-bd: #B6E0CA;
+      --gangnam-bg: #EAF0FB;
+      --gangnam-tx: #243C82;
+      --gangnam-bd: #C2D2F5;
+      --seocho-bg: #FEF1E6;
+      --seocho-tx: #9A550E;
+      --seocho-bd: #F6CFAF;
+      --ar-g-bg: #E6F6EC; --ar-g-tx: #15623A;
+      --ar-b-bg: #E8F1FD; --ar-b-tx: #1D4E89;
+      --ar-p-bg: #F3EBFC; --ar-p-tx: #5E2B97;
+      --ar-o-bg: #FEF0E3; --ar-o-tx: #A44A0A;
+      --radius: 14px;
+      --radius-sm: 9px;
+      --shadow: 0 2px 10px rgba(34, 32, 28, 0.06);
+      --shadow-lg: 0 12px 32px rgba(20, 28, 22, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+      touch-action: manipulation;
+    }
+
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+    }
+
+    /* Prevent iOS Safari / in-app browser auto-zoom on input focus (< 16px) */
+    @media (max-width: 1023px) {
+      input, select, textarea,
+      .search-input, .f-select, .sort-select, .memo-area, .auth-input {
+        font-size: 16px !important;
+      }
+      .search-input { height: 38px; padding-left: 32px; }
+      .f-select { height: 40px; }
+      .sort-select { height: 34px; }
+    }
+
+    .serif { font-family: "Noto Serif KR", Georgia, "Times New Roman", serif; }
+    button, select, input, textarea { font-family: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Ultra-Slim 54px Sticky Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      min-height: 54px;
+      padding-top: env(safe-area-inset-top, 0px);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      isolation: isolate;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    /* Google Sites full-page embed offset: keeps top bar & modals below Google Sites' 56px fixed header */
+    body.gsites-embed {
+      padding-top: 60px;
+    }
+    body.gsites-embed .top-bar {
+      top: 58px;
+    }
+    @media (min-width: 1024px) {
+      body.gsites-embed .filter-panel {
+        top: 124px;
+        max-height: calc(100vh - 138px);
+      }
+    }
+    @media (max-width: 1023px) {
+      body.gsites-embed .modal-backdrop {
+        padding-top: 66px;
+      }
+      body.gsites-embed .modal-box {
+        max-height: calc(100dvh - 78px);
+      }
+    }
+
+    .top-bar-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .brand-mini {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--forest);
+      white-space: nowrap;
+      margin-right: 4px;
+    }
+
+    @media (min-width: 1024px) {
+      .brand-mini { display: flex; }
+      .mobile-only { display: none !important; }
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 36px;
+      padding: 0 26px 0 30px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+    }
+    .search-input:focus {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 2px rgba(45, 90, 61, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12.5px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 5px;
+    }
+
+    .tb-btn {
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 0.15s, transform 0.15s;
+    }
+
+    .tb-filter {
+      background: var(--forest);
+      color: #FAF8F4;
+    }
+    .tb-filter:hover { background: var(--forest-dark); }
+
+    @keyframes gentlePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(45, 90, 61, 0.45); }
+      50% { box-shadow: 0 0 0 6px rgba(45, 90, 61, 0); }
+    }
+    .tb-filter.pulse-hint {
+      animation: gentlePulse 2s infinite;
+    }
+
+    .tb-basket {
+      background: var(--parchment);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .tb-basket:hover { border-color: var(--gold); }
+
+    .tb-icon {
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--parchment);
+      color: var(--forest);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .tb-icon:hover { background: var(--forest); color: #FFF; }
+
+    .tb-auth {
+      height: 36px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--gold-soft);
+      color: #7D5200;
+      border: 1px solid #E5C97B;
+      transition: all 0.15s;
+      max-width: 118px;
+    }
+    .tb-auth:hover { background: #F8EAC2; }
+    .tb-auth.logged-in {
+      background: var(--songpa-bg);
+      color: var(--songpa-tx);
+      border-color: var(--songpa-bd);
+    }
+    .tb-auth.saving {
+      background: var(--gold-soft);
+      color: #8A5A00;
+      border-color: #E8D5A3;
+    }
+    .tb-auth-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .cnt-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--gold);
+      color: #FFFFFF;
+    }
+
+    /* Onboarding Banner (Non-Sticky) */
+    .guide-banner {
+      background: linear-gradient(90deg, #EDF6F0, #FDF8EB);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      font-size: 12.5px;
+      color: var(--ink);
+    }
+    .guide-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .guide-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .guide-open-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #FFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .guide-close-btn {
+      padding: 4px 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Non-Sticky Compact Tab Strip */
+    .tab-strip-wrap {
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+    }
+    .tab-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      scrollbar-width: none;
+    }
+    .tab-strip::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      height: 33px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      background: var(--parchment);
+      color: var(--ink);
+      border: 1px solid transparent;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { border-color: var(--forest); color: var(--forest); }
+    .tab-btn.active { background: var(--forest); color: #FAF8F4; }
+
+    /* Main Workspace */
+    main {
+      flex: 1;
+      padding: 12px 0 40px;
+    }
+
+    .workspace { display: block; }
+    @media (min-width: 1024px) {
+      .workspace.has-sidebar {
+        display: grid;
+        grid-template-columns: 280px minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+    }
+
+    /* Filter Drawer (Mobile Bottom Sheet / Desktop Left Sidebar) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(20, 24, 20, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    @media (min-width: 1024px) { .drawer-backdrop { display: none !important; } }
+
+    .filter-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    @media (max-width: 1023px) {
+      .filter-panel {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 130;
+        max-height: 85vh;
+        border-radius: 18px 18px 0 0;
+        box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.22);
+        transform: translateY(105%);
+        transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .filter-panel.open { transform: translateY(0); }
+    }
+
+    @media (min-width: 1024px) {
+      .filter-panel {
+        position: sticky;
+        top: 66px;
+        max-height: calc(100vh - 80px);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        transform: none !important;
+      }
+      .drawer-head, .drawer-foot { display: none !important; }
+    }
+
+    .drawer-head {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .drawer-bar {
+      width: 38px;
+      height: 4px;
+      border-radius: 999px;
+      background: #D6CCB8;
+      margin-bottom: 8px;
+    }
+    .drawer-head-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--forest);
+    }
+
+    .filter-scroll {
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .f-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .dist-pill {
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--parchment);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+    .dist-pill.act-all { background: var(--forest); color: #FFF; border-color: var(--forest); }
+    .dist-pill.act-songpa { background: var(--songpa-tx); color: #FFF; border-color: var(--songpa-tx); }
+    .dist-pill.act-gangnam { background: var(--gangnam-tx); color: #FFF; border-color: var(--gangnam-tx); }
+    .dist-pill.act-seocho { background: var(--seocho-tx); color: #FFF; border-color: var(--seocho-tx); }
+    .dist-pill.act-fav { background: var(--gold); color: #FFF; border-color: var(--gold); }
+
+    .lib-chip {
+      padding: 5px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .lib-chip.songpa { background: var(--songpa-bg); color: var(--songpa-tx); border-color: var(--songpa-bd); }
+    .lib-chip.gangnam { background: var(--gangnam-bg); color: var(--gangnam-tx); border-color: var(--gangnam-bd); }
+    .lib-chip.seocho { background: var(--seocho-bg); color: var(--seocho-tx); border-color: var(--seocho-bd); }
+    .lib-chip.songpa.selected { background: var(--songpa-tx); color: #FFF; border-color: var(--songpa-tx); }
+    .lib-chip.gangnam.selected { background: var(--gangnam-tx); color: #FFF; border-color: var(--gangnam-tx); }
+    .lib-chip.seocho.selected { background: var(--seocho-tx); color: #FFF; border-color: var(--seocho-tx); }
+
+    .f-select {
+      width: 100%;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 500;
+      outline: none;
+    }
+    .f-select:focus { border-color: var(--forest); background: #FFF; }
+    .f-stack { display: flex; flex-direction: column; gap: 7px; }
+
+    .drawer-foot {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--forest);
+      color: #FAF8F4;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--forest-dark); }
+
+    .btn-secondary {
+      background: var(--parchment);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      text-align: center;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--forest); }
+
+    /* Active Filter Chips & Meta Row */
+    .active-chips {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+    .active-chips::-webkit-scrollbar { display: none; }
+
+    .a-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--songpa-bg);
+      color: var(--forest);
+      border: 1px solid var(--songpa-bd);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .a-chip button { font-weight: 800; color: var(--forest); padding: 0 2px; }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .sort-select {
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      outline: none;
+    }
+
+    /* Book Grid & Cards */
+    .book-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .book-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    }
+    @media (min-width: 1220px) {
+      .book-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.14s, border-color 0.14s;
+      cursor: pointer;
+    }
+    .book-card:hover { border-color: var(--forest); transform: translateY(-1px); }
+    .book-card.is-read { border-color: #8FC4A6; background: #F7FCF9; }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .tag-en { background: #E6F0EC; color: var(--forest); }
+    .tag-ko { background: #FDF3DF; color: #8A5A00; }
+    .tag-age { background: var(--parchment); color: var(--ink); }
+    .tag-vh { background: #E7F5EE; color: #145A3E; }
+    .tag-hi { background: #FEF8E6; color: #8C6200; }
+    .tag-src { background: #F1EFEA; color: #4A443C; border: 1px solid #E0D9C8; }
+    .tag-ar-g { background: var(--ar-g-bg); color: var(--ar-g-tx); }
+    .tag-ar-b { background: var(--ar-b-bg); color: var(--ar-b-tx); }
+    .tag-ar-p { background: var(--ar-p-bg); color: var(--ar-p-tx); }
+    .tag-ar-o { background: var(--ar-o-bg); color: var(--ar-o-tx); }
+
+    .card-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+      margin: 4px 0 2px;
+    }
+    .card-author { font-size: 12px; color: var(--muted); }
+    .card-reason {
+      font-size: 12.5px;
+      color: #3E3A34;
+      line-height: 1.48;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .card-libs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .lib-tag-btn {
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: opacity 0.15s;
+    }
+    .lib-tag-btn:hover { opacity: 0.82; }
+    .lib-tag-btn.songpa { background: var(--songpa-bg); color: var(--songpa-tx); border-color: var(--songpa-bd); }
+    .lib-tag-btn.gangnam { background: var(--gangnam-bg); color: var(--gangnam-tx); border-color: var(--gangnam-bd); }
+    .lib-tag-btn.seocho { background: var(--seocho-bg); color: var(--seocho-tx); border-color: var(--seocho-bd); }
+
+    .card-actions { display: flex; gap: 6px; padding-top: 4px; }
+    .act-btn {
+      flex: 1;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--parchment);
+      color: var(--ink);
+      transition: all 0.15s;
+    }
+    .act-btn.read-on { background: var(--forest); color: #FFF; }
+    .act-btn.basket-on { background: var(--gold); color: #FFF; }
+
+    .pag-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Panels & Library Guide */
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .lib-guide-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    @media (min-width: 700px) {
+      .lib-guide-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .lib-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lib-card.fav { border-color: var(--gold); background: var(--gold-soft); }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(18, 22, 19, 0.56);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overscroll-behavior: contain;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      max-height: 90dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Mobile: anchor modals near the top so inputs stay above the iOS keyboard
+       and never force Google Sites / parent page to scroll under its header */
+    @media (max-width: 1023px) {
+      .modal-backdrop {
+        align-items: flex-start;
+        padding: 10px 12px;
+        overflow-y: auto;
+      }
+      .modal-box {
+        max-height: calc(100dvh - 20px);
+        margin: 0 auto;
+      }
+      #authModal .modal-head {
+        padding: 12px 15px;
+      }
+      #authModal .modal-body {
+        padding: 12px 14px 16px;
+        gap: 9px;
+      }
+    }
+
+    .modal-head {
+      position: sticky;
+      top: 0;
+      background: var(--forest);
+      color: #FAF8F4;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      z-index: 5;
+    }
+
+    .modal-body {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .memo-area {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      resize: vertical;
+      outline: none;
+    }
+    .memo-area:focus { border-color: var(--forest); }
+
+    /* Auth Modal Styles */
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--parchment);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .auth-tab {
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: all 0.15s;
+    }
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--forest);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .auth-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .auth-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 16px;
+      color: var(--ink);
+      outline: none;
+    }
+    .auth-input:focus {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 2px rgba(45, 90, 61, 0.14);
+    }
+    .auth-err {
+      background: #FEF2F2;
+      border: 1px solid #FECACA;
+      color: #B91C1C;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 12px;
+      border-radius: 10px;
+      line-height: 1.45;
+    }
+    .recent-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--parchment);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .recent-chip:hover { border-color: var(--forest); color: var(--forest); }
+    .recent-chip.current { background: var(--songpa-bg); border-color: var(--songpa-bd); color: var(--songpa-tx); }
+
+    .cloud-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--parchment);
+      color: var(--ink);
+    }
+    .cloud-status-bar.ok {
+      background: var(--songpa-bg);
+      border-color: var(--songpa-bd);
+      color: var(--songpa-tx);
+    }
+    .cloud-status-bar.wait {
+      background: var(--gold-soft);
+      border-color: #E8D5A3;
+      color: #8A5A00;
+    }
+    .cloud-status-bar.off {
+      background: #FFF4EC;
+      border-color: #F6CFAF;
+      color: #9A4A0E;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 300;
+      background: var(--forest-dark);
+      color: #FAF8F4;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      max-width: 92vw;
+      text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--parchment);
+      padding: 18px 14px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media print {
+      .top-bar, .guide-banner, .tab-strip-wrap, .filter-panel, .no-print, footer { display: none !important; }
+      body { background: #FFF; }
+      .panel-box { box-shadow: none; border: 1px solid #CCC; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Scroll Anchor (used to snap iframe & Google Sites parent viewport cleanly) -->
+  <div id="topAnchor" aria-hidden="true" style="height:0;scroll-margin-top:72px;"></div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Ultra-Slim 54px Sticky Top Bar -->
+  <header id="topBar" class="top-bar">
+    <div class="container">
+      <div class="top-bar-inner">
+        <div class="brand-mini serif">🌿 샬롯 메이슨 220선</div>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" class="search-input" type="text" placeholder="제목, 작가, AR..." aria-label="도서 검색" />
+          <button id="clearSearchBtn" class="search-clear hidden" aria-label="검색어 지우기">✕</button>
+        </div>
+        <button id="mobileFilterBtn" class="tb-btn tb-filter mobile-only pulse-hint" onclick="openFilterDrawer()">
+          <span>🎛️ 필터</span>
+          <span id="mobileFilterBadge" class="cnt-badge hidden">0</span>
+        </button>
+        <button class="tb-btn tb-basket" onclick="switchTab('basket')" aria-label="대여 바구니">
+          <span>🧺</span>
+          <span id="topBasketCount" class="cnt-badge">0</span>
+        </button>
+        <button id="authBtn" class="tb-auth" onclick="openAuthModal()" title="아이 별명 + 4자리 비밀번호로 모바일·PC 동기화">
+          <span id="authBtnIcon">👤</span>
+          <span id="authBtnLabel" class="tb-auth-label">서재</span>
+        </button>
+        <button class="tb-icon" onclick="reopenBanner()" title="사용 안내 보기" aria-label="사용 안내">?</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slim Onboarding Guide Banner (Non-Sticky) -->
+  <div id="guideBanner" class="guide-banner">
+    <div class="container">
+      <div class="guide-inner">
+        <span>💡 <strong>처음이신가요?</strong> <strong>🎛️ 필터</strong>에서 도서관·연령·AR을 고르고, 우측 상단 <strong>👤 서재</strong>에서 <strong>아이 별명 + 4자리 비밀번호</strong>를 설정하면 모바일·PC가 실시간 동기화됩니다.</span>
+        <div class="guide-actions">
+          <button class="guide-open-btn mobile-only" onclick="openFilterDrawer()">필터 열기</button>
+          <button class="guide-close-btn" onclick="dismissBanner()" aria-label="안내 닫기">✕</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Sticky Compact Tab Strip -->
+  <nav class="tab-strip-wrap" aria-label="주요 탭">
+    <div class="container">
+      <div class="tab-strip" id="tabStrip">
+        <button class="tab-btn active" data-tab="all" onclick="switchTab('all')">전체 220</button>
+        <button class="tab-btn" data-tab="en" onclick="switchTab('en')">영어 110</button>
+        <button class="tab-btn" data-tab="ko" onclick="switchTab('ko')">한국어 110</button>
+        <button class="tab-btn" data-tab="basket" onclick="switchTab('basket')">🧺 대여 바구니 (<span id="tabBasketCnt">0</span>)</button>
+        <button class="tab-btn" data-tab="read" onclick="switchTab('read')">✓ 읽은 책 (<span id="tabReadCnt">0</span>)</button>
+        <button class="tab-btn" data-tab="libraries" onclick="switchTab('libraries')">🏛️ 도서관 안내·백업</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Filter Drawer Backdrop -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeFilterDrawer()"></div>
+
+  <!-- Main Content -->
+  <main class="container">
+    <div id="workspace" class="workspace has-sidebar">
+
+      <!-- Filter Panel (Desktop Left Sidebar / Mobile Bottom Sheet) -->
+      <aside id="filterPanel" class="filter-panel" aria-label="도서 필터">
+        <div class="drawer-head">
+          <div class="drawer-bar"></div>
+          <div class="drawer-head-row">
+            <span>🎛️ 도서관 · AR · 상세 필터</span>
+            <button onclick="closeFilterDrawer()" style="font-size:18px;color:var(--muted);padding:2px 6px;">✕</button>
+          </div>
+        </div>
+
+        <div class="filter-scroll">
+          <!-- 1. District Filter -->
+          <div>
+            <div class="f-group-title">
+              <span>🏛️ 1단계 자치구</span>
+              <button onclick="resetFilters()" style="font-size:11px;color:var(--gold);font-weight:700;">전체 초기화</button>
+            </div>
+            <div class="pill-wrap" id="districtPills">
+              <button class="dist-pill act-all" data-dist="all" onclick="setDistrict('all')">전체 구</button>
+              <button class="dist-pill" data-dist="songpa" onclick="setDistrict('songpa')">🟢 송파구</button>
+              <button class="dist-pill" data-dist="gangnam" onclick="setDistrict('gangnam')">🔵 강남구</button>
+              <button class="dist-pill" data-dist="seocho" onclick="setDistrict('seocho')">🟠 서초구</button>
+              <button class="dist-pill" data-dist="fav" onclick="setDistrict('fav')">⭐ 내 단골</button>
+            </div>
+          </div>
+
+          <!-- 2. Individual Library Holding Chips -->
+          <div>
+            <div class="f-group-title"><span>📚 2단계 도서관별 소장 리스트</span></div>
+            <div id="libraryChips" class="pill-wrap"></div>
+          </div>
+
+          <!-- 3. Detailed Select Filters -->
+          <div>
+            <div class="f-group-title"><span>🔎 3단계 세부 조건</span></div>
+            <div class="f-stack">
+              <select id="fAr" class="f-select" onchange="onFilterChange()">
+                <option value="all">📊 영어 AR 점수대 전체</option>
+                <option value="under3">🟢 AR ~2.9 (초기 챕터북/리더스)</option>
+                <option value="3to4">🔵 AR 3.0~3.9 (초등 저학년 적기)</option>
+                <option value="4to5">🟣 AR 4.0~4.9 (중급 챕터북/낭독)</option>
+                <option value="over5">🟠 AR 5.0+ (심화/부모 낭독)</option>
+              </select>
+
+              <select id="fAge" class="f-select" onchange="onFilterChange()">
+                <option value="all">연령 전체 (8~9세)</option>
+                <option value="8세 추천">8세 추천</option>
+                <option value="8~9세 공통">8~9세 공통</option>
+                <option value="9세 추천">9세 추천</option>
+              </select>
+
+              <select id="fSource" class="f-select" onchange="onFilterChange()">
+                <option value="all">출처 전체 (5종)</option>
+                <option value="SICA GS1~3">🏫 SICA GS1~3</option>
+                <option value="Classical Reader">📘 Classical Reader</option>
+                <option value="Goodreads">📙 Goodreads</option>
+                <option value="그림책 박물관">🎨 그림책 박물관</option>
+                <option value="그림책 BASIC">🌱 그림책 BASIC</option>
+              </select>
+
+              <select id="fProb" class="f-select" onchange="onFilterChange()">
+                <option value="all">소장확률 전체</option>
+                <option value="매우 높음">🟢 소장확률 매우 높음</option>
+                <option value="높음">🟡 소장확률 높음</option>
+              </select>
+
+              <select id="fCat" class="f-select" onchange="onFilterChange()">
+                <option value="all">분야 전체</option>
+                <option value="문학·고전">문학·고전</option>
+                <option value="역사·위인">역사·위인</option>
+                <option value="자연·과학">자연·과학</option>
+                <option value="신화·전래">신화·전래</option>
+                <option value="그림책·예술">그림책·예술</option>
+                <option value="성품·관계">성품·관계</option>
+              </select>
+
+              <select id="fMode" class="f-select" onchange="onFilterChange()">
+                <option value="all">읽기 방식 전체</option>
+                <option value="독립 읽기">독립 읽기</option>
+                <option value="함께 읽기">함께 읽기</option>
+                <option value="부모 낭독">부모 낭독</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-foot">
+          <button class="btn-secondary" onclick="resetFilters()">초기화</button>
+          <button id="drawerApplyBtn" class="btn-primary" onclick="closeFilterDrawer()">220권 결과 보기</button>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div>
+        <!-- Catalog Section -->
+        <section id="catalogSection">
+          <div id="activeChips" class="active-chips hidden"></div>
+          <div class="meta-row">
+            <div>
+              <span id="resultCount" style="font-weight:700;color:var(--ink);">총 220권</span>
+              <span id="readProgressMini" style="margin-left:8px;font-size:12px;">읽은 책 0 / 220</span>
+            </div>
+            <select id="sortSelect" class="sort-select" onchange="onSortChange()" aria-label="정렬 기준">
+              <option value="default">기본순</option>
+              <option value="ar_asc">AR 낮은순</option>
+              <option value="ar_desc">AR 높은순</option>
+              <option value="title">제목순</option>
+            </select>
+          </div>
+          <div id="bookGrid" class="book-grid"></div>
+          <div id="emptyState" class="panel-box hidden" style="text-align:center;padding:36px 16px;">
+            <div style="font-size:32px;margin-bottom:8px;">📚</div>
+            <p style="font-weight:700;margin-bottom:6px;">조건에 맞는 도서가 없습니다</p>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:14px;">필터를 초기화하거나 다른 키워드로 검색해 보세요.</p>
+            <button class="btn-primary" onclick="resetFilters()">전체 도서 보기</button>
+          </div>
+          <div id="pagWrap" class="pag-wrap hidden">
+            <button id="loadMoreBtn" class="btn-primary" onclick="loadMore()">더 보기</button>
+            <button class="btn-secondary" onclick="showAll()">전체 보기</button>
+          </div>
+        </section>
+
+        <!-- Dedicated Basket Tab Section -->
+        <section id="basketSection" class="hidden">
+          <div id="basketPageContent"></div>
+        </section>
+
+        <!-- Library Guide & Backup Section -->
+        <section id="librariesSection" class="hidden">
+          <div class="panel-box">
+            <h2 class="serif" style="font-size:18px;color:var(--forest);margin-bottom:6px;">🏛️ 송파·강남·서초 공공도서관 통합 검색 & 상호대차 안내</h2>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">
+              각 구립도서관은 같은 자치구 내 <strong>상호대차(타관 대출)</strong>를 지원하며, 교육청 도서관과 구립도서관을 함께 조회하면 소장 확률이 크게 높아집니다. 자주 가는 도서관에 <strong>⭐ 단골</strong>을 지정해 보세요.
+            </p>
+            <div class="pill-wrap">
+              <a class="btn-primary" style="font-size:12px;padding:7px 12px;" href="https://www.splib.or.kr/" target="_blank" rel="noopener noreferrer">송파구립 통합 ↗</a>
+              <a class="btn-primary" style="font-size:12px;padding:7px 12px;background:var(--gangnam-tx);" href="https://library.gangnam.go.kr/" target="_blank" rel="noopener noreferrer">강남구립 통합 ↗</a>
+              <a class="btn-primary" style="font-size:12px;padding:7px 12px;background:var(--seocho-tx);" href="https://www.seocholib.or.kr/" target="_blank" rel="noopener noreferrer">서초구립 통합 ↗</a>
+              <a class="btn-secondary" style="font-size:12px;padding:7px 12px;" href="https://lib.seoul.go.kr/" target="_blank" rel="noopener noreferrer">서울시 통합검색 ↗</a>
+            </div>
+          </div>
+
+          <div id="libGuideContainer"></div>
+
+          <!-- Manual JSON Backup & Restore Panel -->
+          <div class="panel-box">
+            <h3 class="serif" style="font-size:16px;color:var(--forest);margin-bottom:6px;">💾 독서 기록 수동 백업 및 복원 (JSON)</h3>
+            <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px;">
+              모든 체크 기록과 메모는 클라우드에 자동 저장됩니다. 다른 기기로 옮기거나 별도 보관하고 싶을 때 아래 백업 코드를 복사·붙여넣기 하세요.
+            </p>
+            <div class="pill-wrap" style="margin-bottom:10px;">
+              <button class="btn-primary" style="font-size:12px;padding:7px 12px;" onclick="exportBackupJson()">📋 내 기록 JSON 복사하기</button>
+              <button class="btn-secondary" style="font-size:12px;padding:7px 12px;" onclick="importBackupJson()">📥 붙여넣은 JSON 복원하기</button>
+            </div>
+            <textarea id="backupJsonArea" class="memo-area" placeholder="복원할 JSON 백업 텍스트를 여기에 붙여넣은 뒤 '붙여넣은 JSON 복원하기'를 눌러주세요."></textarea>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    샬롯 메이슨 살아있는 책 220선 (8~9세) · SICA GS1~3 · Classical Reader · Goodreads · 그림책 박물관 · 그림책 BASIC · 송파·강남·서초 12개 도서관 연계
+  </footer>
+
+  <!-- Book Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div id="mBadges" class="badge-row" style="margin-bottom:6px;"></div>
+          <h2 id="mTitle" class="serif" style="font-size:18px;line-height:1.35;"></h2>
+          <p id="mAuthor" style="font-size:12.5px;opacity:0.85;margin-top:2px;"></p>
+        </div>
+        <button onclick="closeDetailModal()" style="color:#FFF;font-size:18px;padding:4px 8px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="info-box">
+          <div style="font-size:11.5px;font-weight:700;color:var(--forest);margin-bottom:4px;">🌿 살아있는 책 추천 포인트</div>
+          <p id="mReason" style="font-size:13.5px;line-height:1.55;color:var(--ink);"></p>
+        </div>
+
+        <div class="info-box" style="background:var(--gold-soft);border-color:#E8D5A3;">
+          <div style="font-size:11.5px;font-weight:700;color:#8A5A00;margin-bottom:4px;">💬 내러션(Narration) 질문 가이드</div>
+          <p id="mNarration" style="font-size:13.5px;line-height:1.55;font-weight:600;color:var(--ink);"></p>
+        </div>
+
+        <div class="info-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
+            <span style="font-size:11.5px;font-weight:700;color:var(--forest);">🏛️ 소장 유력 도서관 (클릭 시 제목 복사 & 이동)</span>
+            <a id="mSourceLink" href="#" target="_blank" rel="noopener noreferrer" style="font-size:11px;font-weight:700;color:var(--gold);text-decoration:underline;">출처 바로가기 ↗</a>
+          </div>
+          <div id="mLibBtns" class="pill-wrap" style="margin-bottom:10px;"></div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:6px;">
+            <button type="button" class="lib-tag-btn songpa" style="padding:7px 8px;font-size:11.5px;" onclick="searchIntegrated('songpa')">송파구립 통합검색 ↗</button>
+            <button type="button" class="lib-tag-btn gangnam" style="padding:7px 8px;font-size:11.5px;" onclick="searchIntegrated('gangnam')">강남구립 통합검색 ↗</button>
+            <button type="button" class="lib-tag-btn seocho" style="padding:7px 8px;font-size:11.5px;" onclick="searchIntegrated('seocho')">서초구립 통합검색 ↗</button>
+            <button type="button" class="btn-secondary" style="padding:6px 8px;font-size:11.5px;" onclick="searchIntegrated('seoul')">서울시 통합검색 ↗</button>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label for="mMemo" style="font-size:11.5px;font-weight:700;color:var(--forest);">📝 우리 아이 내러션 메모</label>
+            <span id="memoSavedMsg" style="font-size:11px;color:var(--muted);">클라우드 자동 저장</span>
+          </div>
+          <textarea id="mMemo" class="memo-area" oninput="onMemoInput()" placeholder="아이가 책 내용을 자기 말로 들려준 문장이나 인상 깊었던 반응을 기록해 보세요."></textarea>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button id="mReadBtn" type="button" class="btn-primary">○ 읽은 책 체크</button>
+          <button id="mBasketBtn" type="button" class="btn-secondary">+ 대여 바구니 담기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Family Library Auth Modal -->
+  <div id="authModal" class="modal-backdrop" onclick="if(event.target===this) closeAuthModal()">
+    <div class="modal-box" style="max-width:460px;">
+      <div class="modal-head">
+        <div>
+          <h2 class="serif" style="font-size:17px;line-height:1.35;">👤 우리 아이 서재 연결</h2>
+          <p style="font-size:12px;opacity:0.85;margin-top:2px;">아이 별명 + 4자리 비밀번호로 모바일·PC 기록을 동기화합니다.</p>
+        </div>
+        <button onclick="closeAuthModal()" style="color:#FFF;font-size:18px;padding:4px 8px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <!-- Cloud Connection Status Bar -->
+        <div id="cloudStatusBar" class="cloud-status-bar wait">
+          <span id="cloudStatusText">🟡 클라우드 서버 연결 확인 중...</span>
+          <button id="cloudRetryBtn" type="button" class="btn-secondary hidden" style="font-size:11px;padding:4px 9px;background:#FFF;" onclick="retryCloudConnect()">🔄 재연결</button>
+        </div>
+
+        <!-- Active Session Box (Shown when logged in) -->
+        <div id="authActiveBox" class="info-box hidden" style="background:var(--songpa-bg);border-color:var(--songpa-bd);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div id="authActiveSub" style="font-size:11.5px;font-weight:700;color:var(--songpa-tx);">현재 연결된 서재</div>
+              <div id="authActiveName" class="serif" style="font-size:16px;font-weight:700;color:var(--ink);margin-top:2px;"></div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button id="authRefreshBtn" type="button" class="btn-secondary hidden" style="font-size:11.5px;padding:6px 10px;background:#FFF;" onclick="syncFromDriveNow()">🔄 동기화</button>
+              <button type="button" class="btn-secondary" style="font-size:11.5px;padding:6px 10px;background:#FFF;" onclick="logoutLibrary()">로그아웃</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs: Open Existing / Create New -->
+        <div class="auth-tabs">
+          <button id="authTabLogin" class="auth-tab active" onclick="switchAuthTab('login')">기존 서재 열기</button>
+          <button id="authTabCreate" class="auth-tab" onclick="switchAuthTab('create')">새 서재 만들기</button>
+        </div>
+
+        <!-- Form -->
+        <form id="authForm" onsubmit="event.preventDefault(); handleAuthSubmit();" style="display:flex;flex-direction:column;gap:11px;">
+          <div class="auth-field">
+            <label class="auth-label" for="authNickname">아이 별명 (예: 여름이, 민준)</label>
+            <input id="authNickname" class="auth-input" type="text" maxlength="20" placeholder="아이 별명을 입력하세요" autocomplete="username" required />
+          </div>
+          <div class="auth-field">
+            <label class="auth-label" for="authPin">4자리 숫자 비밀번호 (PIN)</label>
+            <input id="authPin" class="auth-input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="숫자 4자리 (예: 1234)" autocomplete="current-password" required />
+          </div>
+
+          <!-- Guest Migration Option (Create tab only, when guest has data) -->
+          <label id="authMigrateWrap" class="hidden" style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);background:var(--gold-soft);padding:9px 11px;border-radius:10px;border:1px solid #E8D5A3;cursor:pointer;">
+            <input id="authMigrateCheck" type="checkbox" checked style="width:16px;height:16px;accent-color:var(--forest);" />
+            <span>현재 임시 기록(읽음·바구니·메모)을 새 서재에 옮겨 저장하기</span>
+          </label>
+
+          <!-- Keep Logged In Option (Checked by default) -->
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--ink);padding:4px 2px;cursor:pointer;">
+            <input id="authStayLoggedIn" type="checkbox" checked style="width:16px;height:16px;accent-color:var(--forest);" />
+            <span>로그인 상태 유지 <span style="color:var(--muted);font-size:11.5px;">(새로고침·재방문 시 자동 로그인)</span></span>
+          </label>
+
+          <div id="authErrBox" class="auth-err hidden"></div>
+
+          <button id="authSubmitBtn" type="submit" class="btn-primary" style="height:42px;font-size:14px;">기존 서재 열기</button>
+        </form>
+
+        <!-- Recent Libraries (Sibling Quick Switch) -->
+        <div id="recentLibsWrap" class="info-box hidden">
+          <div style="font-size:11.5px;font-weight:700;color:var(--forest);margin-bottom:7px;">👨‍👩‍👧‍👦 최근 접속한 서재 (형제·자매 원클릭 전환)</div>
+          <div id="recentLibsList" class="pill-wrap"></div>
+        </div>
+
+        <!-- Admin-Only Google Drive (Google Sheets Apps Script) Setup Panel -->
+        <!-- GOOGLE_DRIVE_WEBAPP_URL이 파일에 입력되면 일반 학부모 화면에서는 자동으로 숨겨집니다 -->
+        <details id="driveConfigPanel" class="info-box" style="background:var(--bg);">
+          <summary style="font-size:12px;font-weight:700;color:var(--forest);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;">
+            <span>📁 관리자 설정: 내 구글 드라이브(스프레드시트) 연결</span>
+            <span style="font-size:11px;color:var(--muted);">펼치기 ▾</span>
+          </summary>
+          <div style="margin-top:10px;display:flex;flex-direction:column;gap:8px;">
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.5;">
+              <strong>관리자 1명만 딱 한 번 설정</strong>하면, 공유받은 모든 학부모님은 별도 설정이나 구글 로그인 없이 <strong>아이 별명 + 4자리 비밀번호</strong>만으로 내 구글 드라이브 시트에 안전하게 저장·동기화할 수 있습니다.
+            </p>
+            <ol style="font-size:11.5px;color:var(--ink);line-height:1.55;padding-left:16px;margin:0;">
+              <li>구글 드라이브에서 <strong>새 구글 스프레드시트</strong>를 하나 만듭니다.</li>
+              <li>상단 메뉴 <strong>확장 프로그램 → Apps Script</strong>를 열고 기존 내용을 지운 뒤, 아래 버튼으로 복사한 코드를 붙여넣고 저장합니다.</li>
+              <li>우측 상단 <strong>배포 → 새 배포 → 유형: 웹 앱</strong> 선택 → 액세스 권한을 <strong>모든 사용자</strong>로 설정하고 배포합니다.</li>
+              <li>생성된 <strong>웹 앱 URL</strong>(<code>https://script.google.com/macros/s/.../exec</code>)을 아래에 붙여넣고 연결합니다.</li>
+            </ol>
+            <button type="button" class="btn-secondary" style="font-size:11.5px;padding:7px 10px;background:#FFF;" onclick="copyAppsScriptCode()">📋 1단계: 구글 드라이브용 Apps Script 코드 복사</button>
+            <input id="driveUrlInput" class="auth-input" style="height:40px;" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn-primary" style="flex:1;font-size:11.5px;padding:7px 8px;" onclick="applyDriveUrl()">🔌 연결 테스트 및 적용</button>
+              <button type="button" class="btn-secondary" style="flex:1;font-size:11.5px;padding:7px 8px;" onclick="copyDriveConfigSnippet()">📋 공유 파일용 코드 복사</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script (Standalone JS: Local Auto-Save + Admin Google Drive Sheets Sync) -->
+  <script>
+    // =========================================================================
+    // 1. SOURCES & 12 MAJOR LIBRARIES (SONGPA, GANGNAM, SEOCHO)
+    // =========================================================================
+    const SOURCES = {
+      "SICA GS1~3": { label: "🏫 SICA GS1~3", url: "https://sicakorea.org/" },
+      "Classical Reader": { label: "📘 Classical Reader", url: "https://classicalreader.com/" },
+      "Goodreads": { label: "📙 Goodreads", url: "https://www.goodreads.com/" },
+      "그림책 박물관": { label: "🎨 그림책 박물관", url: "https://www.picturebook-museum.com/main" },
+      "그림책 BASIC": { label: "🌱 그림책 BASIC", url: "https://www.picturebook-basic.com/" }
+    };
+
+    const LIBRARIES = {
+      sp_edu:  { id: "sp_edu",  dist: "songpa",  distName: "송파구", name: "송파도서관(교육청)", short: "송파도서관", url: "https://splib.sen.go.kr/splib/intro/search/index.do", desc: "어린이실·한국사·문학·자연관찰 종합 장서 풍부" },
+      sp_eng:  { id: "sp_eng",  dist: "songpa",  distName: "송파구", name: "송파어린이영어도서관", short: "송파어린이영어", url: "https://www.splib.or.kr/spelib/index.do", desc: "AR 레벨별 영어 원서·초기 챕터북·뉴베리/칼데콧 특화" },
+      sp_kid:  { id: "sp_kid",  dist: "songpa",  distName: "송파구", name: "거마도서관", short: "거마도서관", url: "https://www.splib.or.kr/spmlib/index.do", desc: "송파구립 지역 거점 · 어린이 문학·전래·역사 장서 풍부" },
+      sp_geul: { id: "sp_geul", dist: "songpa",  distName: "송파구", name: "송파글마루도서관", short: "송파글마루", url: "https://www.splib.or.kr/spglib/index.do", desc: "송파구 대표 구립도서관 · 한/영 균형 장서 및 상호대차 거점" },
+      gn_edu:  { id: "gn_edu",  dist: "gangnam", distName: "강남구", name: "강남도서관(교육청)", short: "강남도서관", url: "https://gnlib.sen.go.kr/gnlib/intro/search/index.do", desc: "전통 있는 종합 장서 · 역사·문학·교양서 강점" },
+      gn_gp:   { id: "gn_gp",   dist: "gangnam", distName: "강남구", name: "강남구립 못골도서관", short: "못골도서관", url: "https://library.gangnam.go.kr/mglib/index.do", desc: "강남구립 거점 · 고전·자연·어린이 영어/한글 장서 우수" },
+      gn_dg:   { id: "gn_dg",   dist: "gangnam", distName: "강남구", name: "역삼도서관", short: "역삼도서관", url: "https://library.gangnam.go.kr/yslib/index.do", desc: "강남구립 도서관 · 어린이 영어 원서 및 인문 장서 풍부" },
+      gn_dc:   { id: "gn_dc",   dist: "gangnam", distName: "강남구", name: "대치도서관", short: "대치도서관", url: "https://library.gangnam.go.kr/dclib/index.do", desc: "초등 필독서·영어 챕터북·학습 연계 인문도서 풍부" },
+      sc_bp:   { id: "sc_bp",   dist: "seocho",  distName: "서초구", name: "서초구립 반포도서관", short: "반포도서관", url: "https://www.seocholib.or.kr/", desc: "서초구 대표 구립도서관 · 영어 원서 및 어린이 문학 최상" },
+      sc_yj:   { id: "sc_yj",   dist: "seocho",  distName: "서초구", name: "서초구립 양재도서관", short: "양재도서관", url: "https://www.seocholib.or.kr/", desc: "쾌적한 어린이 자료실 · 신간 그림책 및 인문 교양 우수" },
+      sc_ng:   { id: "sc_ng",   dist: "seocho",  distName: "서초구", name: "내곡도서관", short: "내곡도서관", url: "https://www.seocholib.or.kr/", desc: "자연 친화 공간 · 생태/자연관찰·그림책 특화" },
+      sc_bb:   { id: "sc_bb",   dist: "seocho",  distName: "서초구", name: "서초어린이도서관", short: "서초어린이", url: "https://www.seocholib.or.kr/", desc: "서초구 어린이 전용 특화 도서관 · 그림책/영어 장서 충실" }
+    };
+
+    const LIB_ORDER = ["sp_eng","sp_edu","sp_kid","sp_geul","gn_edu","gn_gp","gn_dg","gn_dc","sc_bp","sc_yj","sc_ng","sc_bb"];
+
+    const EN_A = ["sp_eng","sp_geul","gn_dg","gn_dc","sc_bp","sc_bb"];
+    const EN_B = ["sp_eng","sp_edu","gn_gp","gn_dc","sc_bp","sc_yj"];
+    const EN_C = ["sp_eng","sp_kid","gn_gp","gn_dg","sc_bp","sc_ng"];
+    const KO_A = ["sp_edu","sp_kid","sp_geul","gn_edu","gn_gp","sc_bp","sc_yj"];
+    const KO_B = ["sp_edu","sp_kid","gn_dg","gn_dc","sc_bp","sc_bb","sc_yj"];
+    const KO_C = ["sp_edu","sp_geul","gn_gp","gn_dg","sc_ng","sc_bb"];
+
+    // =========================================================================
+    // 2. COMPLETE 220 LIVING BOOKS DATASET (110 ENGLISH + 110 KOREAN)
+    // Tuple: [id, lang, title, author, cat, mode, age, ar, src, prob, libs, reason, narration]
+    // =========================================================================
+    const RAW_BOOKS = [
+      // ==================== ENGLISH 110 (E001 ~ E110) ====================
+      ["E001","en","Frog and Toad Are Friends","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_A,"서로 다른 성격의 개구리와 두꺼비가 나누는 깊고 따뜻한 우정을 절제된 유머와 아름다운 문장으로 그려낸 초기 챕터북의 걸작입니다.","두꺼비가 편지를 기다리며 슬퍼할 때 개구리는 친구를 위해 어떤 깜짝 선물을 준비했지?"],
+      ["E002","en","Frog and Toad Together","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_A,"의지력, 용기, 인내심 같은 삶의 철학을 쿠키와 정원 가꾸기 같은 일상 속 이야기로 유쾌하게 풀어냅니다.","개구리와 두꺼비가 쿠키를 그만 먹으려고 세웠던 방법들과 마지막에 어떻게 했는지 들려줄래?"],
+      ["E003","en","Days with Frog and Toad","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.5,"Classical Reader","매우 높음",EN_A,"연날리기와 홀로 있는 시간의 소중함을 다루며, 진정한 친구란 서로의 공간도 존중해 주는 존재임을 보여줍니다.","개구리가 혼자 있고 싶어 했을 때 두꺼비는 왜 걱정했고, 결국 두 친구는 어떤 시간을 보냈을까?"],
+      ["E004","en","Owl at Home","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.7,"Classical Reader","매우 높음",EN_A,"겨울을 집 안으로 초대하고 눈물 차를 끓이는 올빼미의 엉뚱하고 시적인 상상이 깊은 여운을 남깁니다.","올빼미가 달이 자신을 집까지 따라온다고 생각했을 때 어떤 마음이 들었을까?"],
+      ["E005","en","Mouse Soup","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.4,"Classical Reader","매우 높음",EN_B,"족제비에게 잡아먹힐 위기에 처한 생쥐가 네 편의 기발한 이야기로 위기를 모면하는 액자식 구성의 명작입니다.","생쥐가 족제비에게 들려준 이야기 중 가장 기발하다고 생각한 이야기는 무엇이었니?"],
+      ["E006","en","Mouse Tales","Arnold Lobel","문학·고전","독립 읽기","8세 추천",2.5,"Classical Reader","높음",EN_B,"아빠 생쥐가 일곱 아기 생쥐에게 잠자리에서 들려주는 짧고 재치 있는 이야기들이 상상력을 자극합니다.","일곱 마리 아기 생쥐가 들은 이야기 가운데 네가 가장 마음에 들었던 이야기는 어느 것이야?"],
+      ["E007","en","Henry and Mudge: The First Book","Cynthia Rylant","성품·관계","독립 읽기","8세 추천",2.7,"Classical Reader","매우 높음",EN_A,"외동아들 헨리와 거대 반려견 머지의 조건 없는 사랑을 따뜻하고 바른 문장으로 담아낸 읽기 독립 대표작입니다.","헨리가 머지를 처음 만났을 때와 머지가 자라서 거대한 개가 되었을 때 어떤 점이 가장 좋았을까?"],
+      ["E008","en","Henry and Mudge in Puddle Trouble","Cynthia Rylant","성품·관계","독립 읽기","8세 추천",2.6,"Goodreads","매우 높음",EN_A,"봄비와 꽃, 진흙 웅덩이를 배경으로 아이의 순수한 호기심과 가족의 따뜻한 시선을 포근하게 그려냅니다.","아빠가 진흙 웅덩이에 빠진 헨리와 머지를 보고 화내는 대신 어떤 행동을 했는지 기억나니?"],
+      ["E009","en","Mr. Putter & Tabby Pour the Tea","Cynthia Rylant","성품·관계","독립 읽기","8세 추천",2.7,"Classical Reader","매우 높음",EN_B,"외로웠던 퍼터 할아버지와 늙은 고양이 태비가 서로의 든든한 동반자가 되어가는 따뜻한 이야기입니다.","퍼터 할아버지가 어린 고양이 대신 나이 든 태비를 집으로 데려온 이유는 무엇이었을까?"],
+      ["E010","en","Poppleton","Cynthia Rylant","성품·관계","독립 읽기","8세 추천",2.7,"Goodreads","매우 높음",EN_B,"도시를 떠나 시골 마을로 이사 온 돼지 포플턴의 소박하고 다정한 일상을 품격 있는 문장으로 그려냅니다.","포플턴이 도서관에서 모험 책을 읽으며 보낸 시간과 친구들과의 만남 중 무엇이 가장 좋았니?"],
+      ["E011","en","Little Bear","Else Holmelund Minarik","성품·관계","독립 읽기","8세 추천",2.4,"Classical Reader","매우 높음",EN_A,"모리스 센닥의 고전적인 삽화와 함께 아기 곰과 엄마 곰의 다정한 대화가 정서적 안정감을 주는 불멸의 리더스북입니다.","아기 곰이 달나라에 가려고 했을 때 엄마 곰은 아기 곰의 상상을 어떻게 받아주었지?"],
+      ["E012","en","Little Bear's Visit","Else Holmelund Minarik","성품·관계","독립 읽기","8세 추천",2.3,"Classical Reader","높음",EN_B,"할아버지와 할머니 댁을 방문한 아기 곰이 옛날 이야기를 들으며 조부모의 사랑을 느끼는 따뜻한 칼데콧 아너작입니다.","할머니가 들려준 작은 울새 이야기에서 아기 곰이 가장 좋아했던 장면은 무엇이었니?"],
+      ["E013","en","Danny and the Dinosaur","Syd Hoff","그림책·예술","독립 읽기","8세 추천",2.4,"Classical Reader","매우 높음",EN_A,"박물관 공룡과 함께 도시를 누비며 하루를 보내는 대니의 순수한 상상력이 세대를 넘어 사랑받는 고전입니다.","대니와 공룡이 숨바꼭질을 할 때 커다란 공룡은 어디에 숨으려고 했을까?"],
+      ["E014","en","Nate the Great","Marjorie Weinman Sharmat","문학·고전","독립 읽기","8세 추천",2.4,"Classical Reader","매우 높음",EN_A,"팬케이크를 좋아하는 소년 탐정 네이트가 논리적 단서를 모아 사건을 해결하는 추리 초기 챕터북의 고전입니다.","네이트가 사라진 그림을 찾기 위해 발견한 가장 결정적인 색깔 단서는 무엇이었니?"],
+      ["E015","en","Mercy Watson to the Rescue","Kate DiCamillo","문학·고전","독립 읽기","8세 추천",2.7,"Classical Reader","매우 높음",EN_A,"버터 토스트를 사랑하는 돼지 머시의 유쾌한 소동을 뉴베리 수상 작가 특유의 리듬감 있는 어휘로 풀어낸 수작입니다.","침대가 무너지려는 위기 속에서 머시가 집 밖으로 달려 나간 진짜 이유와 그 결과는 어땠지?"],
+      ["E016","en","Mercy Watson Goes for a Ride","Kate DiCamillo","문학·고전","독립 읽기","8세 추천",2.7,"Goodreads","매우 높음",EN_A,"토요일 드라이브를 둘러싼 엉뚱한 추격전을 통해 유머와 따뜻한 이웃 간의 정을 동시에 느낄 수 있습니다.","머지가 운전석에 앉아 자동차를 몰게 되었을 때 경찰관은 어떤 오해를 했을까?"],
+      ["E017","en","Amelia Bedelia","Peggy Parish","문학·고전","독립 읽기","8세 추천",2.5,"Classical Reader","매우 높음",EN_A,"말을 글자 그대로 이해하는 아멜리아의 엉뚱한 행동이 영어 동음이의어와 관용 표현의 재미를 자연스럽게 깨워줍니다.","아멜리아가 주인의 메모를 글자 그대로 이해해서 벌어진 가장 우스운 실수는 무엇이었지?"],
+      ["E018","en","Winnie the Witch","Valerie Thomas","그림책·예술","독립 읽기","8세 추천",2.8,"그림책 박물관","매우 높음",EN_A,"코키 폴의 치밀하고 유쾌한 펜화와 마법 소동 속에서 서로를 배려하며 문제를 해결하는 따뜻한 관계성이 빛납니다.","까만 집에서 윌버를 자꾸 밟던 위니가 마지막에 선택한 가장 지혜로운 해결책은 무엇이었지?"],
+      ["E019","en","Winnie in Winter","Valerie Thomas","그림책·예술","독립 읽기","8세 추천",3.0,"Goodreads","매우 높음",EN_B,"추운 겨울이 싫어 마법으로 여름을 불러온 위니의 소동을 통해 계절의 순리와 자연의 조화를 유쾌하게 보여줍니다.","위니의 정원에 갑자기 여름이 찾아오자 동네 사람들과 동물들은 어떤 반응을 보였을까?"],
+      ["E020","en","The Snowy Day","Ezra Jack Keats","그림책·예술","독립 읽기","8세 추천",2.5,"그림책 박물관","매우 높음",EN_A,"밤새 내린 눈 위를 걸으며 발자국을 남기고 눈뭉치를 주머니에 넣는 소년 피터의 경이로운 하루를 담은 칼데콧 수상작입니다.","피터가 주머니에 넣어 두었던 눈뭉치가 사라졌을 때 기분이 어땠고, 다음 날 아침에는 어떤 일이 있었니?"],
+      ["E021","en","Keep the Lights Burning, Abbie","Peter & Connie Roop","역사·위인","독립 읽기","8세 추천",2.4,"Classical Reader","높음",EN_B,"폭풍우가 몰아치는 바다에서 아버지를 대신해 홀로 등대 불을 지켜낸 소녀 애비의 감동적인 실화입니다.","거센 폭풍 속에서 애비가 매일 밤 등대 불을 끄지 않기 위해 어떤 노력을 했는지 이야기해 줄래?"],
+      ["E022","en","Wagon Wheels","Barbara Brenner","역사·위인","독립 읽기","8세 추천",2.6,"Classical Reader","높음",EN_B,"남북전쟁 이후 캔자스 개척지로 이주한 실존 흑인 가족의 용기와 형제애를 사실감 있게 그려낸 살아있는 역사 동화입니다.","아버지가 식량을 구하러 떠난 사이 형제들이 땅굴 집에서 서로를 어떻게 돌보았는지 들려줄래?"],
+      ["E023","en","Sam the Minuteman","Nathaniel Benchley","역사·위인","독립 읽기","8세 추천",2.9,"Classical Reader","높음",EN_B,"미국 독립전쟁의 첫 전투를 소년 샘의 시선으로 생생하게 담아낸 역사 초기 챕터북의 명작입니다.","샘이 두려움을 느끼면서도 아버지와 함께 마을을 지키기 위해 나섰던 순간은 어땠니?"],
+      ["E024","en","The 18 Penny Goose","Sally M. Walker","역사·위인","독립 읽기","8세 추천",2.9,"Classical Reader","높음",EN_C,"독립전쟁 중 영국군이 농장에 들이닥치자 소녀 레티가 아끼는 거위 솔로몬을 지키기 위해 용기를 낸 실화 바탕 동화입니다.","레티가 솔로몬을 살리기 위해 남긴 편지를 읽고 영국군 병사는 어떤 선택을 했을까?"],
+      ["E025","en","Hill of Fire","Thomas P. Lewis","자연·과학","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_B,"1943년 멕시코 농부의 옥수수밭에서 실제로 화산이 솟아오른 실화를 긴박감 있고 따뜻한 시선으로 풀어냈습니다.","평범한 옥수수밭에서 갑자기 연기가 피어오르며 화산이 생겼을 때 마을 사람들은 어떻게 대처했니?"],
+      ["E026","en","The Chalk Box Kid","Clyde Robert Bulla","성품·관계","독립 읽기","8~9세 공통",2.7,"Classical Reader","매우 높음",EN_B,"이사 후 외로움을 느끼던 그레고리가 버려진 공장에서 분필로 환상적인 정원을 그리며 내면의 재능을 꽃피우는 감동작입니다.","그레고리가 불탄 공장 벽에 분필로 정원을 그렸을 때 친구들의 태도는 어떻게 달라졌니?"],
+      ["E027","en","A Tree Is a Plant","Clyde Robert Bulla","자연·과학","독립 읽기","8세 추천",2.4,"Classical Reader","매우 높음",EN_A,"사과나무 한 그루가 사계절을 지나며 뿌리로 물을 빨아들이고 열매를 맺는 과정을 서정적인 과학 문장으로 풀어냅니다.","겨울에 잎이 다 떨어진 사과나무는 죽은 것이 아니라 봄을 기다리며 어떤 준비를 하고 있을까?"],
+      ["E028","en","How a Seed Grows","Helene J. Jordan","자연·과학","독립 읽기","8세 추천",2.4,"Goodreads","매우 높음",EN_A,"달걀 껍데기에 강낭콩을 심고 며칠 간격으로 뿌리와 싹이 자라는 과정을 직접 관찰하도록 이끄는 살아있는 과학책입니다.","작은 씨앗이 흙 속에서 단단한 껍질을 뚫고 싹을 틔우기 위해 꼭 필요한 것들은 무엇이었니?"],
+      ["E029","en","What Makes Day and Night","Franklyn M. Branley","자연·과학","독립 읽기","8세 추천",2.5,"Goodreads","매우 높음",EN_A,"지구의 자전으로 낮과 밤이 생기는 원리를 손전등과 지구본 비유를 통해 아이가 스스로 깨닫게 하는 과학 그림책입니다.","지구가 팽이처럼 천천히 돌고 있다는 사실을 우리가 평소 느끼지 못하는 이유는 무엇일까?"],
+      ["E030","en","David and the Giant","Emily Little","신화·전래","독립 읽기","8세 추천",2.5,"Goodreads","높음",EN_B,"거인 골리앗 앞에서 무거운 갑옷 대신 물맷돌과 믿음으로 당당히 맞선 양치기 소년 다윗의 용기를 힘 있는 문장으로 전합니다.","다윗이 왕의 무거운 갑옷과 칼을 벗어 두고 개울가에서 매끄러운 돌 다섯 개를 고른 이유는 무엇이었을까?"],
+      ["E031","en","The First Thanksgiving","Linda Hayward","역사·위인","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_B,"메이플라워호를 타고 신대륙에 도착한 순례자들과 이들을 도운 원주민 스콴토의 첫 추수감사절을 따뜻하게 담았습니다.","낯선 땅에서 첫 겨울을 힘겹게 보낸 사람들에게 원주민 스콴토가 가르쳐 준 소중한 지혜는 무엇이었니?"],
+      ["E032","en","Swimmy","Leo Lionni","그림책·예술","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_A,"작은 물고기들이 힘을 합쳐 거대한 물고기 모양을 만들어 바다를 누비는 이야기로, 지혜와 연대의 힘을 아름답게 보여줍니다.","작은 빨간 물고기들이 큰 물고기를 피해 넓은 바다로 나아가기 위해 스위미가 낸 생각은 무엇이었지?"],
+      ["E033","en","Katy and the Big Snow","Virginia Lee Burton","성품·관계","독립 읽기","8세 추천",2.9,"Classical Reader","매우 높음",EN_A,"폭설에 파묻힌 도시 전체를 지치지 않고 묵묵히 치워내는 빨간 트랙터 케이티의 책임감과 공동체 정신을 보여줍니다.","케이티가 눈을 치워주지 않았다면 도시의 병원과 소방서, 경찰서는 어떻게 되었을까?"],
+      ["E034","en","Caps for Sale","Esphyr Slobodkina","그림책·예술","독립 읽기","8세 추천",3.1,"Classical Reader","매우 높음",EN_A,"모자를 훔쳐 간 원숭이들과 모자 장수의 재치 있는 대결을 리듬감 있는 반복 문장으로 풀어낸 고전 그림책입니다.","화만 내던 모자 장수가 마지막에 어떻게 모든 모자를 한꺼번에 되찾을 수 있었지?"],
+      ["E035","en","Frederick","Leo Lionni","그림책·예술","독립 읽기","8세 추천",3.1,"Classical Reader","매우 높음",EN_A,"겨울 식량 대신 햇살과 색깔, 단어를 모으던 들쥐 프레드릭을 통해 예술과 시가 삶에 주는 온기를 깨닫게 합니다.","긴 겨울이 찾아왔을 때 프레드릭이 모아둔 햇살과 단어들은 친구들에게 어떤 힘이 되어 주었을까?"],
+      ["E036","en","Madeline","Ludwig Bemelmans","그림책·예술","독립 읽기","8세 추천",3.1,"Classical Reader","매우 높음",EN_A,"파리의 기숙학교에서 가장 작지만 누구보다 용감한 소녀 마들렌의 일상을 경쾌한 운율로 노래한 칼데콧 아너작입니다.","마들렌이 맹장 수술을 받고 돌아왔을 때 다른 열한 명의 친구들은 왜 마들렌을 부러워했을까?"],
+      ["E037","en","Billy and Blaze","C.W. Anderson","성품·관계","독립 읽기","8세 추천",3.1,"Classical Reader","높음",EN_C,"말을 사랑하는 소년 빌리와 조랑말 블레이즈의 교감과 용기를 사실적이고 우아한 연필화로 그려낸 고전입니다.","빌리와 블레이즈가 숲속에서 길을 잃은 강아지를 구해낸 과정을 네 말로 설명해 줄래?"],
+      ["E038","en","The Drinking Gourd","F.N. Monjo","역사·위인","독립 읽기","8~9세 공통",3.0,"Classical Reader","높음",EN_B,"장난꾸러기 소년 토미가 아버지가 도망 노예들을 돕는 지하철도의 일원임을 알게 되며 용기를 배우는 역사 동화입니다.","토미가 북두칠성의 숨은 의미를 알게 되었을 때 어떤 행동으로 가족을 도왔지?"],
+      ["E039","en","National Geographic Readers: Sharks!","Anne Schreiber","자연·과학","독립 읽기","8세 추천",3.0,"Goodreads","매우 높음",EN_A,"내셔널 지오그래픽의 생생한 해양 사진과 함께 상어의 감각, 이빨, 생태를 흥미롭게 탐구하는 논픽션 리더스북입니다.","상어가 어두운 바닷속에서도 먹이를 정확히 찾아낼 수 있는 특별한 감각은 무엇이었니?"],
+      ["E040","en","National Geographic Readers: Planets","Elizabeth Carney","자연·과학","독립 읽기","8세 추천",3.2,"Goodreads","매우 높음",EN_A,"태양계의 행성들을 생생한 우주 사진과 명쾌한 비유로 소개하며 광활한 우주에 대한 경외감을 키워줍니다.","태양계의 여러 행성 중에서 네가 가장 신기하게 느낀 행성과 그 특징을 하나만 꼽아 줄래?"],
+      ["E041","en","Owl Moon","Jane Yolen","자연·과학","독립 읽기","8~9세 공통",3.2,"Classical Reader","매우 높음",EN_A,"눈 내린 겨울밤 아빠와 함께 올빼미를 찾아 숲으로 떠나는 소녀의 고요한 설렘과 인내를 시적으로 그린 칼데콧 수상작입니다.","아빠와 소녀가 올빼미를 만나기 위해 밤숲에서 꼭 지켜야 했던 약속은 무엇이었니?"],
+      ["E042","en","Tornado","Betsy Byars","성품·관계","독립 읽기","8~9세 공통",3.2,"Classical Reader","높음",EN_B,"폭풍 대피소에 모인 가족들에게 일꾼 피트가 회오리바람 속에 나타난 개 토네이도 이야기를 들려주는 따뜻한 중편입니다.","폭풍우가 몰아치는 지하실에서 피트의 개 이야기를 들으며 가족들의 두려움은 어떻게 바뀌었니?"],
+      ["E043","en","Flat Stanley","Jeff Brown","문학·고전","독립 읽기","8~9세 공통",3.3,"Goodreads","매우 높음",EN_A,"게시판에 깔려 종이처럼 납작해진 스탠리가 우편 봉투에 들어가 여행하고 미술관 도둑을 잡는 기발한 모험담입니다.","스탠리가 납작해진 몸 덕분에 해낼 수 있었던 가장 멋진 일은 무엇이었을까?"],
+      ["E044","en","Hungry Plants","Mary Batten","자연·과학","독립 읽기","8~9세 공통",3.3,"Goodreads","매우 높음",EN_B,"파리지옥과 끈끈이주걱 등 식충식물의 정교한 사냥 메커니즘을 긴박감 넘치는 서사로 풀어낸 살아있는 과학 논픽션입니다.","파리지옥이 날아다니는 파리를 유인해 잎을 닫는 과정이 어떻게 두 번의 신호로 일어나는지 설명해 줄래?"],
+      ["E045","en","The Statue of Liberty","Lucille Recht Penner","역사·위인","독립 읽기","8~9세 공통",3.3,"Classical Reader","매우 높음",EN_B,"자유의 여신상이 프랑스에서 조각되어 대서양을 건너 뉴욕에 세워지기까지의 거대한 공학적·예술적 여정을 생생하게 그립니다.","프랑스에서 만든 거대한 동상을 어떻게 바다 건너 미국까지 안전하게 옮겨 다시 조립할 수 있었을까?"],
+      ["E046","en","Stone Soup","Marcia Brown","신화·전래","독립 읽기","8세 추천",3.3,"Classical Reader","매우 높음",EN_A,"인색한 마을 사람들이 지혜로운 군인들의 돌멩이 수프를 함께 끓이며 나눔의 기쁨을 깨닫는 고전 우화입니다.","군인들이 돌멩이 하나로 어떻게 온 마을 사람들이 함께 나누는 잔치를 만들어 냈을까?"],
+      ["E047","en","Where the Wild Things Are","Maurice Sendak","그림책·예술","독립 읽기","8세 추천",3.4,"Classical Reader","매우 높음",EN_A,"장난꾸러기 맥스가 상상의 괴물 나라에서 왕 노릇을 하다 따뜻한 저녁밥이 있는 집으로 돌아오는 아동 심리 서사의 걸작입니다.","맥스가 괴물들의 왕이 되어 신나게 놀다가도 결국 집으로 돌아가고 싶어진 이유는 무엇이었니?"],
+      ["E048","en","A Chair for My Mother","Vera B. Williams","성품·관계","독립 읽기","8~9세 공통",3.4,"그림책 BASIC","매우 높음",EN_A,"화재로 모든 것을 잃은 가족이 동전을 차곡차곡 모아 엄마를 위한 포근한 의자를 사는 따뜻한 가족애를 그립니다.","로사와 엄마, 할머니가 큰 유리병에 동전을 모으며 꿈꾸었던 의자는 어떤 모습이었니?"],
+      ["E049","en","From Seed to Plant","Gail Gibbons","자연·과학","독립 읽기","8~9세 공통",3.4,"Goodreads","매우 높음",EN_A,"꽃가루받이부터 씨앗이 바람과 동물을 타고 퍼져 싹을 틔우기까지의 식물 일생을 명료한 그림과 설명으로 보여줍니다.","씨앗이 어미 식물에서 멀리 떠나 새로운 곳에 뿌리내리기 위해 사용하는 여러 방법들을 말해 볼래?"],
+      ["E050","en","Tut's Mummy: Lost... and Found!","Judy Donnelly","역사·위인","독립 읽기","8~9세 공통",3.4,"Classical Reader","매우 높음",EN_B,"고고학자 하워드 카터가 수년의 실패 끝에 투탕카멘의 황금 무덤을 발견하는 순간의 경이로움을 탐험기처럼 전합니다.","하워드 카터가 촛불을 들고 무덤 안을 처음 들여다보았을 때 눈앞에 펼쳐진 광경은 어땠을까?"],
+      ["E051","en","Sarah, Plain and Tall","Patricia MacLachlan","문학·고전","함께 읽기","8~9세 공통",3.4,"Classical Reader","매우 높음",EN_A,"바닷가에서 초원으로 온 사라가 두 아이와 아버지의 마음을 어루만지며 새로운 가족이 되어가는 서정적 뉴베리 수상작입니다.","바다를 그리워하던 사라가 초원 가족과 함께 살기로 결심하게 된 계기는 무엇이었을까?"],
+      ["E052","en","Corduroy","Don Freeman","그림책·예술","독립 읽기","8세 추천",3.5,"Classical Reader","매우 높음",EN_A,"단추 하나가 떨어진 곰 인형 코듀로이가 백화점을 탐험하며 진짜 친구 리사를 만나는 따뜻한 고전입니다.","코듀로이가 단추를 찾지 못했는데도 리사가 코듀로이를 집으로 데려가기로 한 이유는 무엇이었을까?"],
+      ["E053","en","Millions of Cats","Wanda Gag","그림책·예술","독립 읽기","8세 추천",3.5,"Classical Reader","매우 높음",EN_B,"세상에서 가장 예쁜 고양이 한 마리를 고르려다 수백만 마리를 데려온 할아버지의 이야기로, 겸손의 미덕을 전합니다.","수백만 마리의 고양이 중에서 마지막에 살아남아 할아버지와 살게 된 작은 고양이는 왜 선택받았을까?"],
+      ["E054","en","The Bears on Hemlock Mountain","Alice Dalgliesh","문학·고전","함께 읽기","8~9세 공통",3.5,"Classical Reader","높음",EN_B,"큰 무쇠 솥을 빌리러 어두운 산을 넘는 소년 조너선이 리듬감 있는 주문을 외우며 두려움을 이겨내는 뉴베리 아너작입니다.","조너선이 산에서 진짜 곰을 마주쳤을 때 무쇠 솥을 이용해 어떻게 위기를 넘겼는지 들려줄래?"],
+      ["E055","en","The Trojan Horse","Emily Little","신화·전래","독립 읽기","8~9세 공통",3.5,"Classical Reader","매우 높음",EN_B,"10년 전쟁을 끝낸 오디세우스의 기발한 목마 작전을 고전 서사의 박진감을 살려 아이 눈높이로 들려줍니다.","그리스 군인들이 거대한 나무 말을 성 밖에 남겨두고 떠났을 때 트로이 사람들은 왜 성문을 열었을까?"],
+      ["E056","en","Pompeii... Buried Alive!","Edith Kunhardt","역사·위인","독립 읽기","8~9세 공통",3.5,"Classical Reader","매우 높음",EN_B,"베수비오 화산 폭발로 하루아침에 묻힌 고대 로마 도시 폼페이의 마지막 날과 발굴 이야기를 생생한 서사로 풀어냅니다.","화산재 아래 묻혀 있던 폼페이가 오랜 세월 뒤에 발견되면서 우리는 옛 로마 사람들의 무엇을 알게 되었니?"],
+      ["E057","en","Wangari's Trees of Peace","Jeanette Winter","역사·위인","독립 읽기","8~9세 공통",3.5,"그림책 BASIC","매우 높음",EN_B,"황폐해진 케냐 땅에 여성들과 함께 수천만 그루의 나무를 심어 노벨평화상을 받은 왕가리 마타이의 실화입니다.","왕가리가 작은 묘목 아홉 그루를 심기 시작한 일이 어떻게 온 나라를 푸르게 바꾸어 놓았는지 들려줄래?"],
+      ["E058","en","The Gardener","Sarah Stewart","성품·관계","독립 읽기","8~9세 공통",3.9,"그림책 BASIC","매우 높음",EN_A,"대공황 시절 도시 빵집 삼촌 댁으로 간 리디아가 옥상에 비밀 정원을 가꾸며 무뚝뚝한 삼촌의 미소를 되찾아 주는 편지글 그림책입니다.","리디아가 삼촌에게 웃음을 선물하기 위해 옥상에서 몰래 가꾼 정원은 어떤 모습이었니?"],
+      ["E059","en","Doctor De Soto","William Steig","문학·고전","독립 읽기","8~9세 공통",3.6,"Classical Reader","매우 높음",EN_A,"치통을 앓는 여우를 치료해 주면서도 자신을 잡아먹으려는 계략을 지혜롭게 막아내는 생쥐 치과의사의 통쾌한 이야기입니다.","드 소토 선생님이 여우의 이빨을 치료하면서 동시에 자신과 아내를 지킨 기발한 방법은 무엇이었지?"],
+      ["E060","en","The Tale of Peter Rabbit","Beatrix Potter","문학·고전","독립 읽기","8~9세 공통",3.6,"Classical Reader","매우 높음",EN_A,"베아트릭스 포터의 정교한 수채화와 우아한 영국식 문장으로 피터의 아슬아슬한 텃밭 모험을 그린 영원한 고전입니다.","엄마의 경고를 어기고 맥그레거 아저씨 밭에 들어간 피터가 어떻게 겨우 집으로 돌아왔지?"],
+      ["E061","en","Grandfather's Journey","Allen Say","역사·위인","함께 읽기","8~9세 공통",3.6,"Classical Reader","매우 높음",EN_B,"일본과 미국 두 나라를 모두 사랑하며 그리워했던 할아버지의 생애를 수채화 같은 문장과 그림으로 담아낸 칼데콧 수상작입니다.","할아버지가 미국에 있을 때는 일본을, 일본에 있을 때는 미국을 그리워했던 마음은 어떤 기분이었을까?"],
+      ["E062","en","The Story of Ferdinand","Munro Leaf","그림책·예술","독립 읽기","8~9세 공통",3.7,"Classical Reader","매우 높음",EN_A,"투우장에서 싸우는 대신 코르크 나무 아래서 꽃향기를 맡고 싶어 하는 황소 페르디난드를 통해 자기다움과 평화의 가치를 전합니다.","페르디난드가 투우장 한가운데서 싸우지 않고 가만히 앉아 꽃향기를 맡자 사람들은 어떻게 했을까?"],
+      ["E063","en","The Tale of Mrs. Tiggy-Winkle","Beatrix Potter","문학·고전","함께 읽기","8~9세 공통",3.7,"Classical Reader","높음",EN_C,"손수건을 잃어버린 루시가 언덕 속 빨래방 고슴도치 아주머니를 만나는 정겹고 섬세한 판타지입니다.","티기윙클 아주머니가 숲속 동물들의 옷을 정성껏 다림질해 주는 모습은 어땠니?"],
+      ["E064","en","The Tale of Jemima Puddle-Duck","Beatrix Potter","문학·고전","함께 읽기","8~9세 공통",3.8,"Classical Reader","높음",EN_C,"자신만의 둥지를 찾던 오리 제미마가 여우의 속임수에 빠졌다가 양치기 개 켑의 도움으로 구조되는 고전 우화입니다.","제미마가 친절해 보였던 여우 신사의 말에 속았을 때 누구의 도움으로 위기를 벗어났니?"],
+      ["E065","en","Blueberries for Sal","Robert McCloskey","그림책·예술","함께 읽기","8세 추천",3.8,"Classical Reader","매우 높음",EN_A,"소녀 살과 아기 곰이 블루베리 언덕에서 엄마가 뒤바뀌는 절묘한 대칭 구조와 감각적인 의성어가 일품인 칼데콧 아너작입니다.","살과 아기 곰이 서로 엄마를 바꿔 따라갔을 때 두 엄마는 왜 조용히 뒷걸음질 쳤을까?"],
+      ["E066","en","Make Way for Ducklings","Robert McCloskey","그림책·예술","함께 읽기","8세 추천",3.8,"Classical Reader","매우 높음",EN_A,"보스턴 도심 한복판을 가로질러 공원으로 향하는 오리 가족을 위해 차를 멈추어 주는 시민들의 따뜻한 배려를 담았습니다.","경찰관 마이클이 오리 가족을 안전하게 공원까지 데려다주기 위해 어떻게 도왔는지 이야기해 볼래?"],
+      ["E067","en","Ox-Cart Man","Donald Hall","역사·위인","함께 읽기","8~9세 공통",3.8,"Classical Reader","매우 높음",EN_B,"사계절 내내 가족이 정성껏 만든 물건을 수레에 싣고 시장에 내다 파는 19세기 농부의 삶을 시적으로 그린 칼데콧 수상작입니다.","농부가 시장에서 물건을 모두 판 뒤 가족들을 위해 사 온 작은 선물들은 무엇이었니?"],
+      ["E068","en","Miss Rumphius","Barbara Cooney","성품·관계","함께 읽기","8~9세 공통",3.8,"Classical Reader","매우 높음",EN_A,"세상을 더 아름답게 만들기 위해 들판 가득 루핀 꽃씨를 뿌린 럼피우스 할머니의 숭고한 삶의 철학을 담았습니다.","럼피우스 할머니가 할아버지와 약속한 세 가지 일 가운데 가장 마음에 남는 일은 무엇이야?"],
+      ["E069","en","Mike Mulligan and His Steam Shovel","Virginia Lee Burton","성품·관계","함께 읽기","8~9세 공통",3.8,"Classical Reader","매우 높음",EN_A,"구식 증기 삽차 메리 앤을 끝까지 믿고 함께 시청 지하실을 파내는 마이크의 우정과 성실함이 감동을 줍니다.","마이크와 메리 앤이 지하실에서 나올 수 없게 되었을 때 꼬마 아이가 낸 기발한 생각은 무엇이었지?"],
+      ["E070","en","The Little House","Virginia Lee Burton","그림책·예술","함께 읽기","8~9세 공통",3.8,"Classical Reader","매우 높음",EN_A,"시골 언덕의 작은 집이 도시화의 물결에 휩싸였다가 다시 자연으로 돌아가는 과정을 통해 시간과 자연의 소중함을 일깨웁니다.","작은 집이 화려한 도시 한가운데서도 시골 언덕을 그리워했던 이유는 무엇이었을까?"],
+      ["E071","en","Sylvester and the Magic Pebble","William Steig","문학·고전","함께 읽기","8~9세 공통",3.8,"Classical Reader","매우 높음",EN_A,"소원을 들어주는 조약돌 때문에 바위가 되어버린 당나귀 실베스터와 가족의 애절한 재회를 그린 칼데콧 수상작입니다.","바위가 되어버린 실베스터가 계절이 바뀌는 동안 가장 그리워했던 것은 무엇이었을까?"],
+      ["E072","en","Crow Boy","Taro Yashima","성품·관계","함께 읽기","8~9세 공통",3.8,"Classical Reader","높음",EN_B,"학교에서 소외되던 산골 소년 치비의 숨겨진 관찰력과 재능을 발견해 준 선생님의 따뜻한 시선이 깊은 울림을 줍니다.","치비가 학예회 무대에서 까마귀 울음소리를 흉내 냈을 때 친구들의 마음은 어떻게 변했을까?"],
+      ["E073","en","Strega Nona","Tomie dePaola","신화·전래","함께 읽기","8~9세 공통",3.8,"Classical Reader","매우 높음",EN_A,"마법의 파스타 솥을 몰래 건드린 빅 앤서니의 대소동을 이탈리아 민담 특유의 유쾌한 유머로 풀어낸 칼데콧 아너작입니다.","빅 앤서니가 파스타 솥을 멈추는 주문을 몰라서 마을이 파스타로 뒤덮였을 때 어떤 벌을 받았니?"],
+      ["E074","en","The Courage of Sarah Noble","Alice Dalgliesh","역사·위인","함께 읽기","8~9세 공통",3.8,"Classical Reader","높음",EN_B,"여덟 살 소녀 사라가 아버지를 따라 미지의 숲으로 떠나며 용기를 잃지 말라는 엄마의 말씀을 가슴에 품는 실화입니다.","사라가 낯선 숲속과 원주민 가족 사이에서 두려움을 이겨내고 마음을 열게 된 계기는 무엇이었니?"],
+      ["E075","en","The Boxcar Children","Gertrude Chandler Warner","문학·고전","함께 읽기","8~9세 공통",3.8,"Classical Reader","매우 높음",EN_A,"고아가 된 네 남매가 숲속 낡은 화물 기차 칸을 아늑한 집으로 꾸미며 서로를 돌보는 자립심과 가족애의 고전입니다.","네 남매가 낡은 기차 칸을 살기 좋은 집으로 만들기 위해 각자 어떤 역할을 나누어 맡았니?"],
+      ["E076","en","Henry Huggins","Beverly Cleary","문학·고전","함께 읽기","8~9세 공통",3.8,"Classical Reader","매우 높음",EN_B,"평범한 소년 헨리가 배고픈 유기견 리브시를 집으로 데려오기 위해 벌이는 유쾌한 일상 소동을 생생하게 그립니다.","헨리가 버스를 타고 리브시를 집으로 데려오려고 종이봉투에 넣었을 때 어떤 소동이 벌어졌니?"],
+      ["E077","en","The Giraffe and the Pelly and Me","Roald Dahl","문학·고전","독립 읽기","8~9세 공통",3.8,"Goodreads","매우 높음",EN_A,"기린, 펠리컨, 원숭이로 이루어진 사다리 없는 창문 청소 회사가 소년 빌리와 함께 도둑을 잡는 유쾌한 이야기입니다.","기린, 펠리컨, 원숭이가 각자의 장점을 살려 저택의 창문을 닦고 보석 도둑을 잡은 과정을 말해 볼래?"],
+      ["E078","en","Snowflake Bentley","Jacqueline Briggs Martin","역사·위인","함께 읽기","8~9세 공통",3.8,"Classical Reader","매우 높음",EN_B,"눈송이의 아름다움에 매료되어 평생 현미경 사진으로 눈 결정을 기록한 농부 윌슨 벤틀리의 열정을 그린 칼데콧 수상작입니다.","사람들이 눈 사진을 찍는 일을 비웃을 때도 벤틀리가 평생 포기하지 않고 눈송이를 기록한 이유는 무엇이었을까?"],
+      ["E079","en","The Boy Who Harnessed the Wind","William Kamkwamba","자연·과학","함께 읽기","8~9세 공통",3.8,"Goodreads","매우 높음",EN_A,"가뭄에 시달리는 아프리카 마을을 구하기 위해 도서관 책과 고철로 풍차를 만들어낸 소년 윌리엄의 감동 실화입니다.","윌리엄이 고철 더미에서 부품을 모아 풍차를 돌려 마침내 전구에 불이 들어왔을 때 마을 사람들은 어땠을까?"],
+      ["E080","en","Manfish: A Story of Jacques Cousteau","Jennifer Berne","역사·위인","함께 읽기","8~9세 공통",3.8,"그림책 박물관","높음",EN_C,"바다 속을 물고기처럼 자유롭게 헤엄치고 싶었던 소년 자크 쿠스토가 아쿠아렁을 발명해 해양 탐험가가 된 이야기입니다.","자크 쿠스토가 바다 속 세상을 카메라로 찍어 전 세계 사람들에게 보여주려 했던 이유는 무엇이었을까?"],
+      ["E081","en","The Real Thief","William Steig","성품·관계","함께 읽기","9세 추천",4.0,"Classical Reader","높음",EN_B,"왕실 보물창고지기 거위 가웨인이 억울한 누명을 쓰지만 진정한 우정과 양심의 회개를 통해 치유되는 깊은 우화입니다.","진짜 도둑이었던 생쥐 데릭이 양심의 가책을 느끼고 마지막에 어떤 용기 있는 선택을 했니?"],
+      ["E082","en","Fantastic Mr. Fox","Roald Dahl","문학·고전","함께 읽기","9세 추천",4.1,"Goodreads","매우 높음",EN_A,"욕심쟁이 농부 세 명에 맞서 가족과 땅속 동물들을 지혜롭게 지켜내는 여우 아저씨의 통쾌한 모험담입니다.","여우 아저씨가 굴을 파고 내려오는 농부들을 따돌리기 위해 세운 기발한 작전은 무엇이었지?"],
+      ["E083","en","The Mouse and the Motorcycle","Beverly Cleary","문학·고전","함께 읽기","9세 추천",4.2,"Classical Reader","매우 높음",EN_A,"호텔에 사는 생쥐 랄프가 소년 키스의 빨간 장난감 오토바이를 타며 용기와 책임감을 배우는 명작 판타지입니다.","랄프가 아픈 키스를 위해 위험을 무릅쓰고 아스피린을 찾아 나섰던 모험을 들려줄래?"],
+      ["E084","en","Starry Messenger","Peter Sis","역사·위인","함께 읽기","9세 추천",4.2,"Classical Reader","높음",EN_C,"망원경으로 우주의 진실을 발견하고 끝까지 신념을 지킨 갈릴레오 갈릴레이의 생애를 예술적인 일러스트로 담아냈습니다.","갈릴레오가 망원경으로 밤하늘을 관찰하며 세상에 알리고 싶었던 가장 놀라운 진실은 무엇이었니?"],
+      ["E085","en","Stone Fox","John Reynolds Gardiner","문학·고전","함께 읽기","9세 추천",4.0,"Classical Reader","매우 높음",EN_A,"아픈 할아버지의 농장을 지키기 위해 열 살 소년 윌리가 개썰매 대회에서 전설의 사나이 스톤 폭스와 겨루는 감동작입니다.","결승선 바로 앞에서 스톤 폭스가 윌리를 위해 보여 준 행동은 어떤 마음에서 비롯되었을까?"],
+      ["E086","en","The Whipping Boy","Sid Fleischman","문학·고전","함께 읽기","9세 추천",4.0,"Classical Reader","매우 높음",EN_B,"버릇없는 왕자 대신 매를 맞던 소년 제미가 왕자와 함께 도망치며 서로의 진심을 알게 되는 뉴베리 수상작입니다.","왕자가 제미와 함께 모험을 겪으며 처음과 다르게 변해 간 모습은 무엇이었니?"],
+      ["E087","en","Charlotte's Web","E.B. White","문학·고전","부모 낭독","8~9세 공통",4.4,"Classical Reader","매우 높음",EN_A,"아기 돼지 윌버를 구하기 위해 거미줄에 기적의 단어를 짜 넣는 거미 샬롯의 숭고한 우정과 생명의 순환을 그린 최고의 걸작입니다.","샬롯이 윌버를 위해 거미줄에 특별한 단어를 짜 넣었을 때 농장 사람들의 반응은 어땠니?"],
+      ["E088","en","Because of Winn-Dixie","Kate DiCamillo","성품·관계","부모 낭독","9세 추천",3.9,"Classical Reader","매우 높음",EN_A,"슈퍼마켓에서 만난 유기견 윈딕시 덕분에 외롭던 소녀 오팔이 마을 사람들과 따뜻한 우정을 맺어가는 뉴베리 아너작입니다.","오팔이 윈딕시와 함께 사귄 마을 이웃들 가운데 가장 기억에 남는 사람은 누구였니?"],
+      ["E089","en","The Miraculous Journey of Edward Tulane","Kate DiCamillo","문학·고전","부모 낭독","9세 추천",4.4,"Classical Reader","매우 높음",EN_A,"오만했던 도자기 토끼 에드워드가 수많은 주인을 거쳐 상실과 아픔을 겪으며 비로소 사랑하는 법을 배우는 걸작입니다.","에드워드가 여러 주인을 만나고 헤어지면서 마음이 어떻게 달라졌는지 이야기해 줄래?"],
+      ["E090","en","James Herriot's Treasury for Children","James Herriot","자연·과학","부모 낭독","8~9세 공통",4.5,"Classical Reader","높음",EN_C,"영국 요크셔 시골 수의사 제임스 헤리엇이 만난 동물들과 농부들의 따뜻하고 생생한 실화를 아름다운 그림과 함께 담았습니다.","수의사 선생님이 만난 동물 친구들 가운데 가장 기억에 남는 감동적인 이야기는 무엇이었니?"],
+      ["E091","en","Winnie-the-Pooh","A.A. Milne","문학·고전","부모 낭독","8~9세 공통",4.6,"Classical Reader","매우 높음",EN_A,"100에이커 숲속 푸와 피글렛, 이요르의 천진난만한 대화와 영국식 위트가 어우러진 아동문학의 영원한 고전입니다.","푸가 꿀을 얻기 위해 파란 풍선을 타고 구름인 척했던 작전은 어떻게 끝났는지 기억나니?"],
+      ["E092","en","Amos & Boris","William Steig","성품·관계","부모 낭독","8~9세 공통",4.7,"Classical Reader","높음",EN_B,"작은 생쥐 아모스와 거대한 고래 보리스가 목숨을 구해주며 나누는 장엄하고 우아한 우정의 서사시입니다.","작은 생쥐 아모스가 해변에 갇힌 거대한 고래 보리스를 어떻게 바다로 돌려보냈는지 들려줄래?"],
+      ["E093","en","From the Mixed-Up Files of Mrs. Basil E. Frankweiler","E.L. Konigsburg","문학·고전","부모 낭독","9세 추천",4.7,"Classical Reader","매우 높음",EN_B,"뉴욕 메트로폴리탄 미술관으로 가출한 클로디아와 제이미가 천사 조각상의 비밀을 추적하는 지적 모험의 뉴베리 수상작입니다.","클로디아가 미술관에 숨어 사는 것에 만족하지 않고 천사 조각상의 비밀을 끝까지 밝히려 한 진짜 이유는 무엇이었을까?"],
+      ["E094","en","A Bear Called Paddington","Michael Bond","문학·고전","부모 낭독","8~9세 공통",4.7,"Classical Reader","매우 높음",EN_A,"페루에서 런던 패딩턴 역으로 온 예의 바른 곰 패딩턴이 브라운 가족과 겪는 유쾌한 실수담을 따뜻하게 그립니다.","패딩턴이 낯선 런던 생활에서 자꾸 실수를 하면서도 늘 사람들에게 사랑받는 이유는 무엇일까?"],
+      ["E095","en","George Washington","Ingri & Edgar Parin d'Aulaire","역사·위인","부모 낭독","9세 추천",4.7,"Classical Reader","높음",EN_C,"정직함과 책임감으로 미국의 초대 대통령이 된 조지 워싱턴의 어린 시절과 지도력을 품격 있게 그려냅니다.","어린 조지 워싱턴이 측량사가 되어 거친 숲을 탐험하며 배운 경험은 훗날 어떤 도움이 되었을까?"],
+      ["E096","en","Benjamin Franklin","Ingri & Edgar Parin d'Aulaire","역사·위인","부모 낭독","9세 추천",4.9,"Classical Reader","높음",EN_C,"인쇄공에서 발명가, 정치가로 활약한 벤저민 프랭클린의 호기심 넘치는 일생을 고전적인 석판화와 함께 들려줍니다.","벤저민 프랭클린이 번개가 전기라는 사실을 증명하기 위해 연을 날렸던 실험 이야기를 들려줄래?"],
+      ["E097","en","The Cricket in Times Square","George Selden","문학·고전","부모 낭독","9세 추천",4.9,"Classical Reader","매우 높음",EN_A,"뉴욕 지하철역 신문 가판대에 온 귀뚜라미 체스터가 아름다운 음악으로 바쁜 뉴요커들의 마음을 멈추게 하는 따뜻한 도시 동화입니다.","뉴욕의 대스타가 된 체스터가 화려한 도시를 떠나 다시 조용한 시골 고향으로 돌아가고 싶어 했던 이유는 무엇일까?"],
+      ["E098","en","The Trumpet of the Swan","E.B. White","문학·고전","부모 낭독","9세 추천",4.9,"Classical Reader","매우 높음",EN_B,"목소리 없이 태어난 백조 루이스가 트럼펫 연주와 글쓰기를 배워 스스로 운명을 개척해 나가는 유쾌하고 감동적인 서사입니다.","목소리가 나오지 않던 루이스가 사람들과 소통하고 사랑을 얻기 위해 어떤 노력들을 했는지 들려줄래?"],
+      ["E099","en","Paddle-to-the-Sea","Holling Clancy Holling","자연·과학","부모 낭독","9세 추천",4.9,"Classical Reader","높음",EN_C,"인디언 소년이 깎아 띄운 작은 카누 인형이 오대호를 거쳐 대서양까지 여행하며 북미 지리와 자연을 생생히 보여주는 살아있는 지리책입니다.","작은 나무 카누가 얼음과 폭포, 거대한 호수를 지나 마침내 바다에 닿기까지 어떤 모험을 겪었니?"],
+      ["E100","en","Little House on the Prairie","Laura Ingalls Wilder","역사·위인","부모 낭독","9세 추천",4.9,"Classical Reader","매우 높음",EN_A,"마차를 타고 끝없는 대초원으로 이주해 스스로 집을 짓고 개척해 나가는 가족의 용기와 끈기를 담았습니다.","아빠가 아무것도 없는 초원 한가운데서 통나무집을 짓고 우물을 파던 과정을 네 말로 들려줄래?"],
+      ["E101","en","Abel's Island","William Steig","문학·고전","부모 낭독","9세 추천",5.9,"Classical Reader","높음",EN_B,"폭풍우에 휩쓸려 무인도에 고립된 신사 생쥐 아벨이 1년 동안 홀로 생존하며 인내와 창조성을 발견하는 뉴베리 아너작입니다.","부유하고 안락하게 살던 아벨이 무인도에서 혼자 살아남으며 어떤 새로운 능력을 발견했니?"],
+      ["E102","en","The Burgess Bird Book for Children","Thornton W. Burgess","자연·과학","부모 낭독","9세 추천",5.2,"Classical Reader","높음",EN_C,"피터 래빗과 숲속 친구들의 대화를 통해 북미의 새들의 생태와 습성을 살아있는 이야기로 배우는 샬롯 메이슨 대표 자연서입니다.","피터 래빗이 숲에서 만난 새들 중에서 가장 신기한 둥지나 울음소리를 가진 새는 누구였니?"],
+      ["E103","en","Stuart Little","E.B. White","문학·고전","부모 낭독","9세 추천",5.2,"Classical Reader","매우 높음",EN_B,"생쥐 모습으로 태어난 신사 스튜어트가 소중한 친구 새 마갈로를 찾아 북쪽으로 모험을 떠나는 우아한 고전입니다.","작은 몸집의 스튜어트가 센트럴 파크 연못에서 모형 요트 경주에 나섰을 때 어떤 용기를 보여 주었니?"],
+      ["E104","en","My Father's Dragon","Ruth Stiles Gannett","문학·고전","부모 낭독","8~9세 공통",5.2,"Classical Reader","매우 높음",EN_A,"야생섬에 갇힌 아기 용을 구하러 간 소년 엘머가 배낭 속 껌과 막대사탕, 빗으로 맹수들을 지혜롭게 따돌리는 모험담입니다.","엘머가 사자와 악어를 만났을 때 싸우지 않고 배낭 속 물건으로 어떻게 위기를 넘겼는지 이야기해 볼래?"],
+      ["E105","en","Pippi Longstocking","Astrid Lindgren","문학·고전","부모 낭독","9세 추천",5.2,"Classical Reader","매우 높음",EN_A,"세상에서 가장 힘세고 자유로운 소녀 삐삐가 고정관념을 깨뜨리며 친구들에게 통쾌한 웃음과 용기를 선물하는 명작입니다.","삐삐가 어른들의 규칙에 얽매이지 않고 당당하게 행동할 때 토미와 아니카는 어떤 기분이었을까?"],
+      ["E106","en","Little House in the Big Woods","Laura Ingalls Wilder","역사·위인","부모 낭독","9세 추천",5.3,"Classical Reader","매우 높음",EN_A,"위스콘신 깊은 숲속 통나무집에서 자연과 어우러져 자급자족하며 살아가는 잉걸스 가족의 따뜻하고 생생한 사계절 기록입니다.","로라네 가족이 긴 겨울을 나기 위해 가을에 음식을 저장하고 집을 준비하던 모습 중 가장 인상 깊은 장면은 무엇이니?"],
+      ["E107","en","The Hundred Dresses","Eleanor Estes","성품·관계","부모 낭독","9세 추천",5.4,"Classical Reader","매우 높음",EN_B,"매일 같은 파란 원피스를 입던 완다를 놀렸던 아이들이 침묵의 방관을 반성하며 진정한 공감과 용기를 배우는 뉴베리 아너작입니다.","매디가 친구의 놀림을 보고도 가만히 있었던 일을 후회하며 마음속으로 다짐한 약속은 무엇이었을까?"],
+      ["E108","en","The Magician's Nephew","C.S. Lewis","문학·고전","부모 낭독","9세 추천",5.4,"Classical Reader","매우 높음",EN_A,"나니아 세계가 사자 아슬란의 노래로 창조되는 경이로운 순간을 디고리와 폴리의 눈으로 지켜보는 나니아 연대기의 서막입니다.","아슬란이 어둠 속에서 노래를 부르자 별과 나무, 동물들이 생겨나는 장면은 어떤 느낌이었니?"],
+      ["E109","en","Mr. Popper's Penguins","Richard & Florence Atwater","문학·고전","부모 낭독","9세 추천",5.6,"Classical Reader","매우 높음",EN_A,"남극 탐험을 꿈꾸던 페인트공 포퍼 씨 집에 열두 마리 펭귄이 살게 되며 벌어지는 유쾌한 소동의 뉴베리 아너작입니다.","포퍼 씨가 펭귄들을 위해 집 안을 냉장고처럼 바꾸었을 때 가족들은 어떤 생활을 하게 되었을까?"],
+      ["E110","en","The Lion, the Witch and the Wardrobe","C.S. Lewis","문학·고전","부모 낭독","9세 추천",5.7,"Classical Reader","매우 높음",EN_A,"옷장 너머 영원한 겨울의 나라 나니아에서 네 남매가 사자 아슬란과 함께 용기와 희생, 용서를 배우는 판타지 걸작입니다.","실수를 저지른 에드먼드를 구하기 위해 아슬란이 돌탁자에서 내린 선택은 어떤 의미였을까?"],
+
+      // ==================== KOREAN 110 (K001 ~ K110) ====================
+      ["K001","ko","강아지똥","권정생","성품·관계","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"아무 쓸모없다며 슬퍼하던 강아지똥이 민들레꽃을 피우는 거름이 되며 존재의 존귀함을 깨닫는 한국 아동문학의 보석입니다.","자신을 하찮게 여기던 강아지똥이 민들레 싹을 만나 온몸을 녹여주며 느꼈던 기쁨은 어땠을까?"],
+      ["K002","ko","오소리네 집 꽃밭","권정생","성품·관계","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"가난하지만 꽃을 가꾸며 정성껏 살아가는 오소리 가족과 숲속 이웃들의 따뜻한 정을 서정적으로 그려낸 동화입니다.","오소리 가족이 정성껏 가꾼 꽃밭이 마을의 다른 동물들에게 어떤 기쁨을 주었니?"],
+      ["K003","ko","솔이의 추석 이야기","이억배","역사·위인","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"추석을 맞아 시골 할머니 댁으로 향하는 솔이 가족의 여정을 통해 우리 명절의 풍속과 가족의 정을 생생하게 담았습니다.","솔이네가 추석에 송편을 빚고 차례를 지내는 모습 중 우리 집 명절과 닮은 점은 무엇이었니?"],
+      ["K004","ko","팥죽 할멈과 호랑이","박윤규","신화·전래","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"알밤, 자라, 송곳, 지게 등 작은 존재들이 힘을 합쳐 커다란 호랑이를 물리치는 통쾌한 우리 옛이야기의 걸작입니다.","작은 알밤과 송곳, 지게가 각자 제자리에 숨어 있다가 어떻게 힘을 합쳐 호랑이를 혼내주었지?"],
+      ["K005","ko","너는 특별하단다","맥스 루케이도","성품·관계","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"남들이 붙여주는 별표와 잿빛 점에 휘둘리지 않고, 창조자 엘리 아저씨의 사랑 안에서 자신의 가치를 깨닫는 깊은 우화입니다.","펀치넬로가 몸에 붙어 있던 잿빛 점들이 하나씩 떨어져 나가는 것을 보며 무엇을 깨달았을까?"],
+      ["K006","ko","심심해서 그랬어","윤구병","성품·관계","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_B,"시골 마을에서 혼자 심심해하던 아이가 강아지, 고양이, 닭과 어울리며 살아있는 생명들과 교감하는 정겨운 그림책입니다.","심심해서 동물 친구들을 쫓아다니던 주인공이 마지막에 동물들과 어떻게 하나가 되어 놀았니?"],
+      ["K007","ko","틀려도 괜찮아","마키타 신지","성품·관계","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_B,"틀릴까 봐 손들기를 두려워하던 아이가 실수는 배움의 시작임을 깨닫고 용기 내어 발표하는 따뜻한 교실 이야기입니다.","교실에서 틀릴까 봐 망설이던 친구들이 왜 다시 용기 내어 손을 들게 되었을까?"],
+      ["K008","ko","설빔 - 남자아이 멋진 옷 / 여자아이 고운 옷","배현주","그림책·예술","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"설날 아침 고운 한복을 차려입는 순서를 화사한 전통 색채와 섬세한 세밀화로 풀어낸 우리 문화 그림책입니다.","한복의 바지, 저고리, 배자, 복건처럼 옛 옷의 이름과 모양 가운데 가장 멋지게 느껴진 것은 무엇이었니?"],
+      ["K009","ko","개구리네 한솥밥","백석","문학·고전","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"시인 백석의 맛깔나는 우리말 운율 속에 소박한 나눔과 이웃 사랑의 정취가 살아 숨 쉬는 고전 동시 그림책입니다.","개구리가 부지런히 일하고 이웃들과 한솥밥을 나누어 먹는 모습에서 어떤 마음이 느껴졌니?"],
+      ["K010","ko","훨훨 간다","권정생","신화·전래","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_B,"무엇이든 할 수 있다는 자신감으로 세상에 나섰다가 우여곡절 끝에 진정한 지혜를 얻는 해학적인 옛이야기입니다.","할아버지가 이야기 주머니를 사 온 뒤 집 안에서 벌어진 재미있는 소동을 네 말로 들려줄래?"],
+      ["K011","ko","의좋은 형제","이현주","성품·관계","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"밤마다 몰래 서로의 마당에 볏단을 옮겨 놓던 형제의 깊은 우애를 따뜻한 문장과 그림으로 담아낸 우리 전래 명작입니다.","형과 동생이 밤중에 길에서 딱 마주쳤을 때 두 사람은 서로 어떤 마음이었을까?"],
+      ["K012","ko","만희네 집","권윤덕","그림책·예술","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"마당과 툇마루, 다락방이 있는 옛 집 구석구석의 일상을 정교한 관찰력으로 담아낸 한국 사실주의 그림책의 대표작입니다.","만희네 집 마당과 방 구석구석에서 네가 가장 머물러 보고 싶은 공간은 어디야?"],
+      ["K013","ko","해와 달이 된 오누이","이경혜","신화·전래","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"호랑이의 위협 속에서도 지혜와 침착함으로 위기를 이겨내 하늘의 해와 달이 된 오누이의 전설을 생생히 전합니다.","오누이가 호랑이의 속임수를 알아채고 나무 위로 올라가 위기를 넘긴 과정을 이야기해 볼래?"],
+      ["K014","ko","세상에서 제일 힘센 수탉","이호백","그림책·예술","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_B,"씩씩하고 유쾌한 수탉의 모험을 통해 약자를 돕고 가족을 지키는 진정한 힘의 의미를 익살스럽게 보여줍니다.","수탉이 숲속의 무서운 짐승들과 맞서 가족을 지켜낸 비결은 무엇이었을까?"],
+      ["K015","ko","아기 너구리네 봄맞이","권정생","자연·과학","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_B,"긴 겨울잠에서 깨어난 아기 너구리 가족이 봄볕 아래 자연의 변화를 맞이하는 포근한 생태 그림책입니다.","겨울잠에서 깨어난 아기 너구리가 처음 마주한 봄 풍경은 어떤 모습이었니?"],
+      ["K016","ko","여덟 살 혼자 떠나는 여행","우니엔쩐","성품·관계","독립 읽기","8세 추천",null,"SICA GS1~3","높음",KO_C,"여덟 살 소년이 할머니 심부름으로 처음 혼자 기차를 타고 낯선 마을을 다녀오며 한 뼘 자라나는 감동적인 성장담입니다.","여덟 살 소년이 혼자 기차를 타고 가면서 느꼈던 두려움과 해냈을 때의 뿌듯함은 어땠을까?"],
+      ["K017","ko","숲속에서","김재홍","그림책·예술","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_C,"울창한 숲의 나무와 바위 속에 숨어 있는 사람의 얼굴과 자연의 생명력을 웅장한 회화로 보여주는 예술 그림책입니다.","숲 그림 속에 숨어 있는 얼굴과 몸짓을 찾아보았을 때 자연이 어떤 느낌으로 다가왔니?"],
+      ["K018","ko","길아저씨 손아저씨","권정생","성품·관계","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_B,"서로 부족한 부분을 채워주며 세상을 함께 걸어가는 두 아저씨의 연대와 우정을 깊은 울림으로 전합니다.","앞을 못 보는 아저씨와 걷지 못하는 아저씨가 힘을 합쳤을 때 어떤 아름다운 여행이 시작되었지?"],
+      ["K019","ko","황소 아저씨","권정생","성품·관계","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"추운 겨울날 생쥐 가족에게 따뜻한 외양간과 먹이를 아낌없이 내어주는 황소 아저씨의 넉넉한 품을 그립니다.","황소 아저씨가 배고픈 생쥐 가족을 보고도 화내지 않고 베풀어 준 따뜻한 마음은 어땠니?"],
+      ["K020","ko","엄마 까투리","권정생","성품·관계","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"산불 속에서도 아홉 마리 꺼병이를 날개 아래 품어 끝까지 지켜낸 엄마 까투리의 숭고한 모성애를 담은 걸작입니다.","불길이 번지는 산속에서 아기 꺼병이들을 지켜낸 엄마 까투리의 사랑을 보며 어떤 마음이 들었니?"],
+      ["K021","ko","나무를 심은 사람","장 지오노","자연·과학","함께 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"황무지에 수십 년간 홀로 도토리를 심어 거대한 숲과 마을을 되살린 양치기 부피에의 숭고한 헌신을 그린 명작입니다.","아무도 알아주지 않는 황무지에 매일 백 개의 도토리를 심은 할아버지의 꾸준함이 세상을 어떻게 바꾸었지?"],
+      ["K022","ko","쇠를 먹는 불가사리","정하섭","신화·전래","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_B,"밥풀로 빚은 작은 인형이 쇠를 먹고 거대해져 전쟁 무기를 없애버리는 우리 전설을 박진감 있게 담아냈습니다.","불가사리가 온 나라의 쇠붙이를 먹어 치울 때 사람들은 왜 놀랐고 마지막에는 어떻게 해결되었니?"],
+      ["K023","ko","책 청소부 소소","노인경","그림책·예술","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_B,"글자들을 정성껏 닦고 정리하는 책 청소부 소소의 이야기를 통해 책과 이야기가 지닌 소중한 가치를 일깨웁니다.","소소가 정성껏 닦아 놓은 글자들이 다시 살아나 이야기를 들려주는 장면은 어땠니?"],
+      ["K024","ko","세상을 담은 그림 지도","김향금","역사·위인","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_B,"우리 조상들이 산과 강, 마을의 이야기를 담아낸 옛 그림 지도를 통해 공간과 역사를 흥미롭게 탐험합니다.","옛날 사람들이 그린 지도와 오늘날 스마트폰 지도는 어떤 점이 다르고, 옛 지도만의 매력은 무엇이니?"],
+      ["K025","ko","물방울의 모험","마리아 테를리코프스카","자연·과학","독립 읽기","8세 추천",null,"SICA GS1~3","높음",KO_C,"작은 물방울 하나가 강과 바다, 구름과 비가 되어 순환하는 과학 원리를 흥미진진한 모험 이야기로 풀어냅니다.","작은 물방울이 수증기가 되어 하늘로 올라갔다 다시 땅으로 내려오기까지의 여행을 들려줄래?"],
+      ["K026","ko","달은 어디에 떠 있나?","정창훈","자연·과학","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_B,"밤하늘 달의 모양 변화와 지구의 움직임을 아이의 눈높이에 맞춘 생생한 질문과 관찰로 풀어낸 천문 그림책입니다.","달이 초승달에서 보름달로 모양이 바뀌어 보이는 진짜 이유는 무엇이었는지 설명해 줄래?"],
+      ["K027","ko","아낌없이 주는 나무","셸 실버스타인","문학·고전","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"소년을 위해 잎과 열매, 가지와 밑동까지 모두 내어주는 나무의 조건 없는 사랑을 간결하고 깊은 문장으로 전합니다.","나무가 소년에게 모든 것을 다 주고 밑동만 남았을 때도 여전히 행복했던 이유는 무엇이었을까?"],
+      ["K028","ko","화요일의 두꺼비","러셀 에릭슨","문학·고전","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"고모 댁으로 떠났다가 부엉이에게 잡힌 두꺼비 워턴이 지혜와 친절로 부엉이의 얼어붙은 마음을 녹이는 명작 동화입니다.","워턴이 자신을 잡아먹으려던 부엉이 조지와 어떻게 둘도 없는 친구가 될 수 있었을까?"],
+      ["K029","ko","우리 역사를 그린 9가지 지도","정재은","역사·위인","함께 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_B,"대동여지도와 혼일강리역대국도지도 등 아홉 점의 옛 지도에 담긴 우리 조상들의 세계관과 과학 정신을 들려줍니다.","김정호 선생님이 전국을 발로 걸어 대동여지도를 만든 이야기가 왜 감동적이었니?"],
+      ["K030","ko","손으로 그려 봐야 우리 땅을 잘 알지","구혜경","역사·위인","함께 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_B,"우리나라의 산맥과 강, 지역의 특색을 지도를 직접 따라 그리며 몸으로 익히도록 이끄는 살아있는 지리책입니다.","우리나라 지도에서 백두대간과 큰 강들이 어떻게 흘러가는지 기억나는 대로 말해 볼래?"],
+      ["K031","ko","브레멘 음악대","그림 형제","신화·전래","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"나이 들어 쫓겨난 당나귀, 개, 고양이, 수탉이 힘을 합쳐 도둑들을 물리치고 새 보금자리를 찾는 고전 동화입니다.","네 동물 친구들이 어두운 숲속 오두막에서 도둑들을 쫓아내기 위해 세운 기발한 작전은 무엇이었지?"],
+      ["K032","ko","라 퐁텐 우화집","장 드 라 퐁텐","신화·전래","함께 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"까마귀와 여우, 시골 쥐와 서울 쥐 등 인간 본성과 삶의 지혜를 날카롭고 우아하게 담은 프랑스 고전 우화집입니다.","책에 나온 여러 우화 가운데 가장 재치 있거나 마음에 남았던 이야기는 무엇이었니?"],
+      ["K033","ko","피노키오","카를로 콜로디","문학·고전","함께 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"유혹에 흔들리며 수많은 실수를 겪던 나무 인형 피노키오가 제페토 할아버지를 구하며 진짜 소년으로 성장하는 고전 완역본입니다.","피노키오가 여러 번 거짓말과 꾀에 빠졌지만 마지막에 진짜 사람이 될 수 있었던 결정적 변화는 무엇이었을까?"],
+      ["K034","ko","개구리와 두꺼비는 친구","아놀드 로벨","문학·고전","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"SICA GS2 필독서로, 원서와 함께 우리말로도 음미하기 좋은 우정의 고전 초기 챕터북입니다.","개구리와 두꺼비가 잃어버린 단추를 찾기 위해 들판을 뒤지며 보여 준 우정은 어땠니?"],
+      ["K035","ko","유관순 이야기","장종현","역사·위인","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"아우내 장터에서 나라의 독립을 외쳤던 유관순 열사의 용기와 신념을 초등 저학년 눈높이에 맞게 진정성 있게 담았습니다.","유관순 누나가 위험한 상황에서도 끝까지 태극기를 들고 만세를 외쳤던 용기는 어디에서 나왔을까?"],
+      ["K036","ko","리디아의 정원","사라 스튜어트","성품·관계","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"어려운 시절에도 꽃씨를 심으며 희망과 감사로 주변을 환하게 밝히는 소녀 리디아의 편지글 그림책입니다.","리디아가 삼촌의 빵집을 떠나 집으로 돌아갈 때 삼촌은 어떤 특별한 선물을 준비해 주었니?"],
+      ["K037","ko","아씨방 일곱 동무","이영경","문학·고전","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"바느질 도구 일곱 동무가 서로 잘난 척하며 다투다 각자의 소중함을 깨닫는 고전 수필을 맛깔나게 재구성했습니다.","일곱 동무가 서로 자기 공이 제일 크다고 다툰 뒤 아씨가 해 준 말은 무엇이었을까?"],
+      ["K038","ko","가방 들어주는 아이","고정욱","성품·관계","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"다리가 불편한 친구 영택이의 가방을 들어주며 편견을 벗고 진정한 우정을 쌓아가는 석우의 진솔한 성장기입니다.","석우가 영택이의 가방을 들어주는 일을 귀찮아하다가 나중에는 진심으로 친구를 돕게 된 계기는 무엇이었니?"],
+      ["K039","ko","들꽃 아이","임길택","성품·관계","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_B,"산골 아이들의 맑은 마음과 들꽃처럼 단단한 생명력을 시인의 따뜻한 눈길로 담아낸 창작동화입니다.","주인공이 길가의 작은 들꽃들을 바라보며 느꼈던 다정한 마음은 어떤 것이었을까?"],
+      ["K040","ko","마법의 설탕 두 조각","미하엘 엔데","문학·고전","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"말을 안 듣는 부모님을 작게 만들어 버린 렝헨의 소동을 통해 부모와 자녀가 서로 이해하고 존중하는 법을 유쾌하게 그립니다.","렝헨이 부모님을 아주 작게 만든 뒤 처음에는 신났다가 왜 다시 원래대로 돌려놓고 싶어졌을까?"],
+      ["K041","ko","비나리 달이네 집","권정생","성품·관계","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_B,"가난하지만 서로를 아끼며 맑게 살아가는 달이네 가족 이야기를 권정생 선생 특유의 정갈한 문체로 전합니다.","달이네 가족이 어려운 형편 속에서도 잃지 않았던 웃음과 배려는 어떤 모습이었니?"],
+      ["K042","ko","단군신화","이형구","신화·전래","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_A,"널리 인간을 이롭게 하라는 홍익인간의 뜻과 고조선의 시작을 웅장하고 품격 있는 그림으로 담아냈습니다.","곰과 호랑이가 동굴 속에서 쑥과 마늘을 먹으며 견뎌낼 때 둘의 태도는 어떻게 달랐니?"],
+      ["K043","ko","나쁜 어린이표","황선미","성품·관계","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"어른들의 오해 속에서 상처받는 아이의 마음을 섬세하게 어루만져 주는 대한민국 대표 창작동화입니다.","건우가 억울하게 나쁜 어린이표를 받았을 때 어떤 마음이 들었을지 네 생각대로 들려줄래?"],
+      ["K044","ko","똑똑한 양반","권정생","신화·전래","독립 읽기","8~9세 공통",null,"SICA GS1~3","높음",KO_C,"허세 부리는 양반과 재치 있는 머슴의 대조를 통해 진정한 지혜와 겸손이 무엇인지 유쾌하게 들려줍니다.","스스로 똑똑하다고 믿던 양반이 어떤 상황에서 우스운 실수를 저지르게 되었지?"],
+      ["K045","ko","길가메시의 마지막 모험","루드밀라 제만","신화·전래","함께 읽기","8~9세 공통",null,"SICA GS1~3","높음",KO_C,"인류 최초의 서사시 길가메시 이야기를 고대 메소포타미아 벽화풍의 웅장한 그림으로 풀어낸 명작입니다.","영원한 생명을 찾아 떠났던 길가메시 왕이 여행 끝에 깨달은 진짜 소중한 가치는 무엇이었니?"],
+      ["K046","ko","그림 그리는 아이 김홍도","정하섭","역사·위인","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"어린 시절부터 사람들의 표정과 일상을 사랑하며 그림을 그린 단원 김홍도의 열정과 스승 강세황과의 만남을 그립니다.","어린 김홍도가 어떤 마음으로 사람들과 자연을 관찰하며 그림을 그렸는지 이야기해 볼래?"],
+      ["K047","ko","가로수 밑에 꽃다지가 피었어요","이태수","자연·과학","독립 읽기","8세 추천",null,"SICA GS1~3","매우 높음",KO_B,"도심 보도블록 틈새와 가로수 밑에서 피어나는 작은 풀꽃들을 투명한 수채화로 세밀하게 관찰하는 자연 그림책입니다.","우리 동네 길가에서 자주 보지만 무심코 지나쳤던 풀꽃들 중에 이름이 기억나는 꽃이 있니?"],
+      ["K048","ko","저만 알던 거인","오스카 와일드","문학·고전","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"정원에 높은 담을 쌓아 겨울에 갇혔던 거인이 아이들에게 정원을 열어주며 봄과 참된 사랑을 만나는 고전 명작입니다.","거인의 정원에만 계속 겨울이 머물러 있다가 갑자기 봄이 찾아온 순간은 언제였지?"],
+      ["K049","ko","모네의 정원에서","크리스티나 비외르크","그림책·예술","함께 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_B,"소녀 리네아가 파리와 지베르니를 여행하며 인상파 화가 모네의 그림과 정원을 생생하게 만나는 예술 기행 동화입니다.","리네아가 모네의 정원에서 수련 연못과 다리를 직접 보았을 때 어떤 기분이었을까?"],
+      ["K050","ko","밤티마을 큰돌이네 집","이금이","성품·관계","함께 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"어린 나이에 동생들을 돌보며 씩씩하게 살아가는 큰돌이에게 새엄마가 찾아오며 진정한 가족이 되어가는 감동 동화입니다.","처음에는 새엄마를 경계하던 큰돌이가 마음을 열게 된 계기는 무엇이었니?"],
+      ["K051","ko","경복궁에서의 왕의 하루","청동말굽","역사·위인","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"새벽 문안 인사부터 정사, 경연, 저녁 식사까지 조선 임금의 부지런한 하루를 경복궁 공간과 함께 생생하게 보여줍니다.","임금님이 하루 동안 백성들을 위해 공부하고 일하는 모습 중에서 가장 놀라웠던 일과는 무엇이었니?"],
+      ["K052","ko","임금님의 집 창덕궁","최재숙","역사·위인","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"자연 지형을 해치지 않고 어우러지게 지은 창덕궁과 비원의 아름다움을 건축 이야기와 함께 들려줍니다.","창덕궁이 다른 궁궐과 달리 자연과 잘 어울린다고 칭찬받는 이유는 무엇이었을까?"],
+      ["K053","ko","난 한글에 홀딱 반했어","유다정","역사·위인","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_B,"발음 기관의 모양을 본떠 만든 한글의 과학적 원리와 세종대왕의 애민 정신을 쉽고 흥미로운 이야기로 풀어냅니다.","자음 ㄱ, ㄴ, ㅁ, ㅅ, ㅇ이 우리 입과 목구멍의 어떤 모양을 본떠 만들었는지 설명해 볼래?"],
+      ["K054","ko","파브르 식물 이야기","장 앙리 파브르","자연·과학","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_B,"곤충학자 파브르가 조카들에게 들려주듯 씨앗, 뿌리, 잎, 꽃의 경이로운 생태를 다정한 대화체로 풀어낸 고전 과학서입니다.","식물이 뿌리로 물을 빨아올리고 잎으로 햇빛을 받아 자라는 비밀 중 가장 신기했던 점은 무엇이니?"],
+      ["K055","ko","나이팅게일","김서정","역사·위인","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"등불을 든 천사라는 이미지를 넘어, 통계와 위생 개혁으로 수많은 생명을 살린 과학자이자 실천가 나이팅게일의 생애를 그립니다.","나이팅게일이 전쟁터 병원에서 환자들의 생명을 살리기 위해 가장 먼저 바꾼 것들은 무엇이었니?"],
+      ["K056","ko","슈바이처","정지아","역사·위인","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"신학자이자 음악가였던 슈바이처가 서른 살에 의학을 공부해 아프리카 랑바레네에서 생명 경외를 실천한 삶을 담았습니다.","슈바이처 박사님이 모든 생명을 존중하며 아프리카로 떠나기로 결심한 이유는 무엇이었을까?"],
+      ["K057","ko","우리 옛이야기 백 가지","서정오","신화·전래","함께 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"구전 문학 연구가 서정오 선생이 우리말의 살아있는 입말과 해학을 살려 엮은 한국 옛이야기 결정판입니다.","오늘 읽은 옛이야기 속 주인공이 위기를 넘긴 지혜를 네 말로 다시 들려줄래?"],
+      ["K058","ko","하늘의 법칙을 찾아낸 조선의 과학자들","고진숙","역사·위인","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_B,"장영실, 이순지, 홍대용 등 밤하늘과 자연의 이치를 탐구해 백성의 삶을 도운 조선 과학자들의 열정을 생생하게 전합니다.","조선의 과학자들이 자격루나 혼천의 같은 발명품을 만들며 백성들에게 주고 싶었던 도움은 무엇이었을까?"],
+      ["K059","ko","손으로 그려 봐야 세계 지리를 잘 알지","구혜경","역사·위인","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_B,"오대양 육대주와 세계 각 대륙의 산맥, 강, 문명을 직접 그려 보며 세계 공간 감각을 길러주는 지리 입문서입니다.","세계 지도에서 네가 꼭 한 번 여행해 보고 싶은 대륙과 그곳의 자연환경은 어땠니?"],
+      ["K060","ko","그리스 신화 (에드거 파린 돌레르)","에드거 파린 돌레르","신화·전래","부모 낭독","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"칼데콧 수상 부부 작가가 장엄한 서사와 고전적인 석판화로 엮어낸 전 세계 어린이 그리스 신화의 표준입니다.","올림포스의 신들과 영웅들의 이야기 중 가장 흥미롭고 기억에 남는 장면은 무엇이었니?"],
+      ["K061","ko","북유럽 신화 (에드거 파린 돌레르)","에드거 파린 돌레르","신화·전래","부모 낭독","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"오딘, 토르, 로키와 세계수 위그드라실의 장대한 서사를 깊이 있는 문장과 힘 있는 그림으로 만나볼 수 있습니다.","그리스 신화와 비교했을 때 북유럽 신화 속 신들과 세상은 어떤 분위기가 달랐니?"],
+      ["K062","ko","꽃들에게 희망을","트리나 폴러스","문학·고전","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"무작정 남을 밟고 올라가는 애벌레 기둥에서 내려와 고치를 짓고 나비가 되어 날아오르는 깊은 철학적 우화입니다.","호랑 애벌레가 높은 기둥 꼭대기에는 아무것도 없다는 걸 깨닫고 나비가 되기 위해 선택한 용기는 무엇이었을까?"],
+      ["K063","ko","이솝 우화 (비룡소 완역)","이솝","신화·전래","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"간결하고 명징한 문장 속에 인간 세상의 지혜와 성품을 비추는 수천 년 고전 우화의 정수를 담았습니다.","오늘 읽은 우화 속 동물들의 행동이 우리 일상생활에서는 어떤 모습과 닮아 있을까?"],
+      ["K064","ko","나와 조금 다를 뿐이야","이금이","성품·관계","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_B,"장애와 다름을 가진 친구들을 동정이 아닌 동등한 이웃으로 바라보게 해주는 진솔하고 따뜻한 단편동화집입니다.","이야기 속 친구가 조금 다른 모습을 가진 이웃과 진정한 친구가 된 순간은 언제였니?"],
+      ["K065","ko","진짜 도둑","윌리엄 스타이그","성품·관계","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"억울한 누명을 쓴 거위 가웨인과 잘못을 뉘우치는 생쥐 데릭을 통해 용서와 진실의 무게를 깊이 있게 다룹니다.","가웨인이 누명을 벗고 다시 왕궁으로 돌아왔을 때 데릭을 어떻게 대해 주었니?"],
+      ["K066","ko","당나귀 실베스터와 요술 조약돌","윌리엄 스타이그","문학·고전","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"소원을 들어주는 빨간 조약돌 때문에 바위가 된 실베스터와 가족의 애절한 사랑을 담은 불멸의 고전입니다.","실베스터가 다시 가족의 품으로 돌아왔을 때 왜 요술 조약돌을 금고에 넣어 두었을까?"],
+      ["K067","ko","초정리 편지","배유안","역사·위인","부모 낭독","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"세종대왕이 눈병을 치료하러 머문 초정리에서 소년 장운이가 한글을 배우며 세상에 눈을 뜨는 감동적인 역사 동화입니다.","장운이가 글자를 처음 깨우쳐 누나에게 편지를 쓸 수 있게 되었을 때 어떤 마음이 들었을까?"],
+      ["K068","ko","학교에 간 사자","필리파 피어스","문학·고전","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_B,"학교 가기를 두려워하던 소녀 베티가 상상의 사자와 함께 용기를 얻어 세상을 향해 나아가는 따뜻한 성장 동화입니다.","베티가 학교 가는 길에 만난 사자가 베티에게 어떤 용기를 불어넣어 주었을까?"],
+      ["K069","ko","샬롯의 거미줄 (시공주니어)","E.B. 화이트","문학·고전","함께 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"영미 아동문학 최고의 걸작을 품격 있는 우리말 번역으로 읽으며 우정과 생명의 순환을 깊이 음미할 수 있습니다.","윌버가 샬롯이 남긴 알주머니를 정성껏 지킨 것은 샬롯에 대한 어떤 마음 때문이었을까?"],
+      ["K070","ko","어느 날 구두에게 생긴 일","황선미","성품·관계","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_B,"구두와 일상의 작은 물건들에 생명을 불어넣어 가족과 이웃의 따뜻한 마음을 비추어 주는 창작동화입니다.","이야기 속 구두가 주인의 발걸음을 따라가며 지켜본 가장 따뜻한 장면은 무엇이었니?"],
+      ["K071","ko","내 짝꿍 최영대","채인선","성품·관계","독립 읽기","8~9세 공통",null,"SICA GS1~3","매우 높음",KO_A,"느리고 어수룩해 놀림받던 영대의 순수한 마음을 짝꿍이 발견해 가는 과정을 사실적이고 따뜻하게 그린 동화입니다.","주인공이 영대의 짝꿍이 된 뒤 영대에 대한 생각이 어떻게 바뀌게 되었는지 들려줄래?"],
+      ["K072","ko","진저파이","엘리노어 에스테스","문학·고전","부모 낭독","9세 추천",null,"SICA GS1~3","매우 높음",KO_B,"강아지 진저를 잃어버린 파이 가족 남매가 노란 모자를 쓴 남자를 추적하며 가족애를 확인하는 뉴베리 수상작입니다.","제리와 레이철이 사라진 진저를 찾기 위해 펼친 추리와 재회 장면을 이야기해 볼래?"],
+      ["K073","ko","비밀의 화원","프랜시스 호즈슨 버넷","문학·고전","부모 낭독","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"외롭고 심술궂던 메리가 10년간 잠겨 있던 비밀의 화원을 가꾸며 친구 콜린과 함께 마음과 몸을 치유하는 불후의 명작입니다.","메리와 디콘이 비밀의 화원을 가꾸면서 병약했던 콜린에게 어떤 기적이 일어났을까?"],
+      ["K074","ko","로테와 루이제","에리히 캐스트너","문학·고전","부모 낭독","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"여름 캠프에서 우연히 만난 쌍둥이 자매가 서로 역할을 바꾸어 이혼한 부모님을 화해시키는 유쾌하고 뭉클한 고전입니다.","성격이 전혀 다른 로테와 루이제가 서로 자리를 바꾼 뒤 어떤 아슬아슬한 일들이 벌어졌지?"],
+      ["K075","ko","나비박사 석주명","박상률","역사·위인","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_B,"일제강점기 속에서도 전국을 누비며 75만 마리 나비를 연구해 조선의 나비 이름을 바로 세운 과학자 석주명의 생애입니다.","석주명 선생님이 수많은 나비를 직접 관찰하고 기록하며 지켜내고 싶었던 것은 무엇이었을까?"],
+      ["K076","ko","지구가 100명의 마을이라면","데이비드 스미스","자연·과학","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"전 세계 인구를 100명의 마을로 축소해 언어, 문화, 식량, 교육의 현실을 따뜻하고 명료하게 보여주는 세계 시민 그림책입니다.","지구를 100명의 마을로 줄여 보았을 때 가장 놀랍거나 새롭게 알게 된 사실은 무엇이었니?"],
+      ["K077","ko","별똥별 아줌마가 들려주는 우주 이야기","이지유","자연·과학","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"태양계 행성과 별, 은하의 신비를 재치 있는 입담과 과학적 상상력으로 풀어낸 한국 어린이 천문학의 대표작입니다.","책 속에서 여행한 여러 행성 가운데 가장 신기한 날씨나 풍경을 가진 별은 어디였니?"],
+      ["K078","ko","숨은 별자리 찾기","한스 아우구스토 레이","자연·과학","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_B,"호기심 많은 조지의 작가가 누구나 밤하늘에서 별자리를 직관적으로 찾을 수 있도록 선으로 이어 그린 천문 고전입니다.","책에서 배운 방법대로 밤하늘을 올려다본다면 가장 먼저 찾아보고 싶은 별자리는 무엇이니?"],
+      ["K079","ko","나니아 나라 이야기 1: 마법사의 조카","C.S. 루이스","문학·고전","부모 낭독","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"디고리와 폴리가 마법 반지를 통해 새로운 세계 나니아의 탄생을 목격하는 경이로운 고전 판타지입니다.","디고리가 유혹을 이겨내고 아슬란과의 약속을 지켰을 때 어떤 선물이 주어졌을까?"],
+      ["K080","ko","행복한 왕자","오스카 와일드","문학·고전","함께 읽기","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"가난한 이웃을 위해 자신의 보석과 금박을 모두 내어준 왕자 동상과 제비의 숭고한 희생을 담은 아름다운 문학입니다.","추운 겨울이 오는데도 이집트로 떠나지 않고 왕자 곁에 남은 제비의 마음은 어떤 사랑이었을까?"],
+      ["K081","ko","마당을 나온 암탉","황선미","문학·고전","부모 낭독","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"알을 품어 병아리를 보고 싶다는 소망 하나로 양계장을 나온 암탉 잎싹의 치열한 모성애와 자유를 그린 걸작입니다.","잎싹이 자신과 다르게 생긴 초록머리를 끝까지 품고 키워낸 마음은 어떤 사랑이었을까?"],
+      ["K082","ko","버드나무에 부는 바람","케네스 그레이엄","문학·고전","부모 낭독","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"강변의 두더지, 물쥐, 오소리, 두꺼비가 나누는 우정과 자연의 사계절을 유려한 문장으로 수놓은 영국 고전입니다.","사고뭉치 두꺼비가 저택을 되찾기 위해 친구들과 힘을 합친 작전을 이야기해 볼래?"],
+      ["K083","ko","내 이름은 나답게","김향이","성품·관계","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_A,"나답게라는 독특한 이름을 가진 아이가 자신의 특별함과 가족의 사랑을 깨닫는 시공주니어 문고 2단계 대표작입니다.","주인공이 처음에는 자기 이름을 부끄러워하다가 나중에 좋아하게 된 이유는 무엇이었을까?"],
+      ["K084","ko","긴긴밤","루리","성품·관계","함께 읽기","8~9세 공통",null,"그림책 박물관","매우 높음",KO_A,"지구상에 마지막 남은 흰바위코뿔소 노든과 어린 펭귄이 바다를 향해 함께 걸어가는 연대와 사랑의 서사입니다.","노든이 어린 펭귄을 끝까지 바다로 데려다주기 위해 긴긴밤을 견뎌낸 힘은 무엇이었을까?"],
+      ["K085","ko","푸른 사자 와니니","이현","문학·고전","함께 읽기","8~9세 공통",null,"Goodreads","매우 높음",KO_A,"작고 약해 무리에서 쫓겨난 어린 암사자 와니니가 드넓은 세렝게티 초원에서 진정한 리더로 성장하는 감동 모험담입니다.","와니니가 사나운 힘 대신 친구들과 마음을 모으는 방식으로 초원에서 살아남은 비결은 무엇이었니?"],
+      ["K086","ko","만복이네 떡집","김리리","성품·관계","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_A,"심술궂던 만복이가 착한 일을 해야만 살 수 있는 신비한 떡집을 만나며 타인의 마음을 헤아리게 되는 유쾌한 성장 동화입니다.","만복이가 신비한 떡을 먹기 위해 착한 일을 하다가 진짜로 마음이 바뀌게 된 순간은 언제였지?"],
+      ["K087","ko","손 큰 할머니의 만두 만들기","채인선","그림책·예술","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_A,"숲속 모든 동물들과 나누어 먹을 커다란 만두를 빚는 할머니의 넉넉한 인심과 공동체의 온기를 담은 그림책입니다.","할머니가 만든 커다란 만두를 숲속 동물들이 함께 모여 나누어 먹는 모습은 어땠니?"],
+      ["K088","ko","까막나라에서 온 삽사리","정승각","신화·전래","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_B,"해와 달이 사라진 까막나라에 빛을 되찾아 주기 위해 불개를 찾아 떠나는 삽사리의 용기를 힘 있는 동양화로 담아냈습니다.","삽사리가 어두운 까막나라에 빛을 가져오기 위해 겪은 어려움과 마지막 선택을 들려줄래?"],
+      ["K089","ko","엄마 마중","이태준","그림책·예술","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_A,"1930년대 전차 정류장에서 엄마를 기다리는 어린 아기의 간절한 마음을 한국 근대 문학의 유려한 문장과 그림으로 담아냈습니다.","추운 겨울날 정류장에서 엄마를 기다리던 아기의 마음은 어땠을지 네 말로 들려줄래?"],
+      ["K090","ko","알사탕","백희나","그림책·예술","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_A,"신비한 알사탕을 먹으면 소파, 강아지, 아빠의 속마음이 들리는 이야기를 통해 진심 어린 소통의 따뜻함을 전합니다.","동동이가 알사탕을 먹고 들은 여러 목소리 가운데 가장 마음을 울렸던 말은 무엇이었니?"],
+      ["K091","ko","구름빵","백희나","그림책·예술","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_A,"비 오는 날 나뭇가지에 걸린 구름으로 구운 빵을 먹고 하늘을 날아 아빠에게 아침을 전해 주는 환상적인 가족 동화입니다.","구름빵을 먹고 하늘로 날아오른 아이들이 출근하는 아빠를 찾아간 장면이 어떻게 펼쳐졌지?"],
+      ["K092","ko","수박 수영장","안녕달","그림책·예술","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_A,"커다란 수박 속이 온 마을 사람들의 시원한 수영장이 되는 기발하고 포근한 상상력이 여름날의 정서를 가득 채웁니다.","수박 수영장에서 할아버지와 아이들이 함께 노는 장면 중 가장 시원하고 즐거워 보였던 곳은 어디야?"],
+      ["K093","ko","도서관에 간 사자","미셸 누드슨","성품·관계","독립 읽기","8세 추천",null,"그림책 BASIC","매우 높음",KO_A,"규칙을 잘 지키던 사자가 관장님을 돕기 위해 딱 한 번 규칙을 어겼던 따뜻한 사연을 통해 규칙 너머의 배려를 배웁니다.","사자가 도서관에서 절대 소리를 지르면 안 된다는 규칙을 어긴 진짜 이유는 무엇이었을까?"],
+      ["K094","ko","책 먹는 여우","프란치스카 비어만","문학·고전","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_A,"책이 너무 좋아 소금과 후추를 뿌려 먹어 치우던 여우 아저씨가 직접 이야기를 쓰는 작가가 되는 기발한 유머 동화입니다.","여우 아저씨가 도서관 출입을 금지당한 뒤 어떻게 자신만의 멋진 이야기를 만들어 냈지?"],
+      ["K095","ko","깃털 없는 기러기 보르카","존 버닝햄","성품·관계","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_A,"깃털 없이 태어난 기러기 보르카가 다름을 극복하고 자신만의 보금자리를 찾아가는 따뜻한 케이트 그린어웨이 수상작입니다.","보르카가 다른 기러기들과 다르다는 이유로 슬퍼하다가 결국 행복하게 살 곳을 찾은 과정은 어땠니?"],
+      ["K096","ko","악어 오리 구지구","천즈위안","성품·관계","독립 읽기","8세 추천",null,"그림책 BASIC","매우 높음",KO_A,"오리 가족 품에서 자란 악어 구지구가 사나운 악어 무리의 유혹을 물리치고 가족을 지켜내는 정체성과 사랑의 이야기입니다.","구지구가 자기는 악어도 오리도 아닌 악어 오리라고 말하며 가족을 지킨 장면은 어땠니?"],
+      ["K097","ko","이 작은 알은 누가 돌보나?","서정아","자연·과학","독립 읽기","8세 추천",null,"그림책 BASIC","높음",KO_C,"풀잎 끝에 달린 작은 나비 알을 바람과 빗방울, 햇살이 돌보며 자연의 섭리 속에 생명이 자라나는 경이로움을 전합니다.","풀잎 끝 작은 알이 엄마 없이도 무사히 자라날 수 있도록 자연은 어떻게 도와주었니?"],
+      ["K098","ko","이슬이의 첫 심부름","쓰쓰이 요리코","성품·관계","독립 읽기","8세 추천",null,"그림책 BASIC","매우 높음",KO_A,"다섯 살 이슬이가 동생 우유를 사러 처음 혼자 심부름을 떠나 두려움을 이겨내고 성실히 해내는 클래식 그림책입니다.","이슬이가 가게 앞에서 목소리가 작아 떨릴 때도 끝까지 심부름을 해낸 마음은 어땠을까?"],
+      ["K099","ko","오늘부터 나도 가드너","마리아 덱","자연·과학","독립 읽기","8~9세 공통",null,"그림책 BASIC","높음",KO_C,"씨앗을 심고 싹이 트는 과정을 기다리며 식물을 곁에서 숨 쉬는 생명으로 바라보게 하는 생태 가드닝 그림책입니다.","식물을 직접 키우며 기다려야 하는 이유와 흙 속에서 일어나는 신기한 변화는 무엇이었니?"],
+      ["K100","ko","세밀화로 그린 보리 어린이 곤충도감","권혁도","자연·과학","함께 읽기","8~9세 공통",null,"그림책 박물관","매우 높음",KO_A,"화가가 직접 자연에서 관찰해 그린 정밀한 세밀화와 살아있는 생태 이야기로 우리 땅의 곤충을 깊이 알게 합니다.","도감 속 곤충들 가운데 가장 신기한 생김새나 위장술을 가진 곤충은 무엇이었니?"],
+      ["K101","ko","세밀화로 그린 보리 어린이 나무도감","윤주복","자연·과학","함께 읽기","8~9세 공통",null,"그림책 박물관","매우 높음",KO_A,"사계절에 따라 잎, 꽃, 열매가 변하는 우리 나무들의 모습을 정성스러운 세밀화로 담아 자연 관찰의 눈을 열어줍니다.","우리 동네 공원이나 길가에서 본 적 있는 나무를 도감에서 찾았다면 어떤 특징이 있었니?"],
+      ["K102","ko","세밀화로 그린 보리 어린이 새도감","이우신","자연·과학","함께 읽기","8~9세 공통",null,"그림책 박물관","매우 높음",KO_A,"텃새와 철새의 깃털, 부리 모양, 울음소리와 서식지를 생생한 세밀화로 담아 새에 대한 경외감을 키워줍니다.","새들이 먹이에 따라 부리 모양이 어떻게 다르게 생겼는지 도감에서 본 예를 들어 줄래?"],
+      ["K103","ko","도토리의 여행","이태수","자연·과학","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_A,"작은 도토리 하나가 다람쥐와 어치의 도움을 받아 거대한 참나무로 자라나는 생태계의 연결을 부드러운 수채화로 그립니다.","다람쥐가 땅속에 묻어두고 잊어버린 도토리가 어떻게 숲에 큰 선물이 되었는지 이야기해 볼래?"],
+      ["K104","ko","갯벌이 좋아요","유애로","자연·과학","독립 읽기","8세 추천",null,"그림책 박물관","매우 높음",KO_A,"밀물과 썰물이 드나드는 갯벌 속에 숨어 사는 게, 짱뚱어, 조개들의 생동감 넘치는 생태를 따뜻한 그림으로 보여줍니다.","바닷물이 빠져나간 갯벌 아래에서 여러 동물들이 어떻게 숨고 먹이를 찾으며 살아가고 있었니?"],
+      ["K105","ko","숲 속의 사계절","권혁도","자연·과학","독립 읽기","8~9세 공통",null,"그림책 박물관","매우 높음",KO_B,"봄의 새싹부터 여름의 매미, 가을의 도토리, 겨울잠 자는 동물까지 숲의 순환을 고요하고 깊이 있게 관찰합니다.","숲속의 동물과 식물들이 추운 겨울을 이겨내기 위해 가을에 준비하는 모습은 어땠니?"],
+      ["K106","ko","나의 첫 역사책 1: 선사시대","이현","역사·위인","독립 읽기","8~9세 공통",null,"그림책 박물관","매우 높음",KO_A,"아동문학가 이현 작가가 선사시대 사람들의 사냥과 불의 발견, 농사의 시작을 생생한 이야기체로 풀어낸 역사 입문서입니다.","구석기 사람들이 동굴에서 사냥하며 살다가 신석기 시대에 농사를 짓기 시작하며 삶이 어떻게 바뀌었니?"],
+      ["K107","ko","한국사 편지 1","박은봉","역사·위인","부모 낭독","9세 추천",null,"SICA GS1~3","매우 높음",KO_A,"역사학자 엄마가 딸에게 들려주는 다정한 편지 형식으로 고조선부터 삼국시대까지 한국사의 맥락을 깊이 있게 짚어줍니다.","우리 조상들이 나라를 세우고 서로 교류하며 살아온 이야기 중 가장 기억에 남는 편지는 무엇이었니?"],
+      ["K108","ko","곰브리치 세계사","에른스트 곰브리치","역사·위인","부모 낭독","9세 추천",null,"Goodreads","매우 높음",KO_A,"세계적인 미술사학자가 어린 독자들을 위해 쓴 최고의 살아있는 세계사 고전으로, 인류의 역사를 한 편의 장대한 이야기로 들려줍니다.","곰브리치 할아버지가 들려준 옛날 사람들의 이야기 가운데 마치 눈앞에 그려지듯 생생했던 장면은 어디야?"],
+      ["K109","ko","지도는 살아있다","알렉산드라 미지엘린스카","그림책·예술","함께 읽기","8~9세 공통",null,"그림책 박물관","매우 높음",KO_A,"전 세계 각 나라의 대표 동물, 음식, 건축물, 위인들을 아름다운 일러스트 지도에 빼곡히 담아 지적 호기심을 끝없이 자극합니다.","지도 속에서 네가 꼭 한 번 여행해 보고 싶은 나라를 하나 고르고, 그곳에서 보고 싶은 것을 말해 줄래?"],
+      ["K110","ko","프린들","앤드루 클레먼츠","문학·고전","부모 낭독","9세 추천",null,"Goodreads","매우 높음",KO_A,"펜을 프린들이라고 부르기로 한 소년 닉의 기발한 장난이 언어의 본질과 소통의 힘을 일깨우는 시공주니어 문고 명작입니다.","닉이 만들어낸 프린들이라는 단어가 어떻게 온 나라 사람들이 쓰고 사전에 오르게 되었을까?"]
+    ];
+
+    const BOOKS = RAW_BOOKS.map((b, idx) => ({
+      order: idx,
+      id: b[0],
+      lang: b[1],
+      title: b[2],
+      author: b[3],
+      cat: b[4],
+      mode: b[5],
+      age: b[6],
+      ar: b[7],
+      src: b[8],
+      prob: b[9],
+      libs: b[10],
+      reason: b[11],
+      narration: b[12]
+    }));
+
+    // =========================================================================
+    // 3. STATE, LOCAL AUTO-SAVE & GOOGLE DRIVE (GOOGLE SHEETS APPS SCRIPT) SYNC
+    // =========================================================================
+    // [관리자 설정 - 딱 1번만 입력 후 학부모님께 파일/링크 공유]
+    // 구글 스프레드시트 Apps Script 배포 후 받은 웹 앱 URL을 아래 따옴표 안에 넣으세요.
+    // 예: const GOOGLE_DRIVE_WEBAPP_URL = "https://script.google.com/macros/s/AKfycb.../exec";
+    // URL을 입력해 배포하면 일반 학부모 화면에서는 관리자 설정창이 자동으로 숨겨집니다.
+    const GOOGLE_DRIVE_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzxfv88MaJ9BAKpRLXLWX65LDzFg3jfUk0XWNiAac0u-YMzLZEVhXlHVFRcwShAyHPz/exec";
+
+    // (선택) Netlify Drop·GitHub Pages 등 단독 웹 호스팅 주소를 넣으면
+    // 구글 사이트 임베드 안에서도 정상 작동하는 자동로그인 링크를 생성합니다.
+    const PUBLIC_APP_URL = "";
+
+    const LS_KEYS = {
+      SESSION: "cm220_session_v1",
+      GUEST: "cm220_guest_v1",
+      OFFLINE_LIBS: "cm220_offline_libs_v1",
+      TEST_DRIVE_URL: "cm220_test_drive_url_v1"
+    };
+
+    const APPS_SCRIPT_TEMPLATE = `function doPost(e) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var req = JSON.parse(e.postData.contents || "{}");
+    var action = req.action || "";
+    var sheet = getOrCreateSheet();
+
+    if (action === "ping") {
+      return jsonOut({ ok: true, message: "CONNECTED" });
+    }
+
+    var docId = String(req.docId || "").trim();
+    if (!docId) return jsonOut({ ok: false, error: "MISSING_ID" });
+
+    var rows = sheet.getDataRange().getValues();
+    var foundRow = -1;
+    for (var i = 1; i < rows.length; i++) {
+      if (String(rows[i][0]) === docId) {
+        foundRow = i + 1;
+        break;
+      }
+    }
+
+    if (action === "get") {
+      if (foundRow === -1) return jsonOut({ ok: false, error: "NOT_FOUND" });
+      var data = JSON.parse(rows[foundRow - 1][5] || "{}");
+      return jsonOut({ ok: true, data: data });
+    }
+
+    if (action === "create") {
+      if (foundRow !== -1) return jsonOut({ ok: false, error: "ALREADY_EXISTS" });
+      var p = req.payload || {};
+      var nowStr = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
+      sheet.appendRow([
+        docId,
+        p.nickname || "",
+        (p.readIds || []).length,
+        (p.basketIds || []).length,
+        nowStr,
+        JSON.stringify(p)
+      ]);
+      return jsonOut({ ok: true, data: p });
+    }
+
+    if (action === "save") {
+      var sp = req.payload || {};
+      var saveTime = Utilities.formatDate(new Date(), "Asia/Seoul", "yyyy-MM-dd HH:mm:ss");
+      var rowVals = [
+        docId,
+        sp.nickname || "",
+        (sp.readIds || []).length,
+        (sp.basketIds || []).length,
+        saveTime,
+        JSON.stringify(sp)
+      ];
+      if (foundRow === -1) {
+        sheet.appendRow(rowVals);
+      } else {
+        sheet.getRange(foundRow, 1, 1, 6).setValues([rowVals]);
+      }
+      return jsonOut({ ok: true });
+    }
+
+    return jsonOut({ ok: false, error: "UNKNOWN_ACTION" });
+  } catch (err) {
+    return jsonOut({ ok: false, error: String(err) });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function getOrCreateSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName("서재기록");
+  if (!sheet) {
+    sheet = ss.insertSheet("서재기록");
+    sheet.appendRow(["서재ID(암호화)", "아이 별명", "읽은 권수", "바구니 권수", "최근 저장 시각", "상세 데이터(JSON)"]);
+    sheet.setFrozenRows(1);
+  }
+  return sheet;
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+    // Safe localStorage / sessionStorage helpers (never throw in restricted WebViews/iframes)
+    function canUsePersistentStorage() {
+      try {
+        const k = "__cm220_ls_test__";
+        window.localStorage.setItem(k, "1");
+        const ok = window.localStorage.getItem(k) === "1";
+        window.localStorage.removeItem(k);
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function safeStorageGet(key) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeStorageSet(key, val) {
+      try {
+        if (val === null || val === undefined) {
+          window.localStorage.removeItem(key);
+        } else {
+          window.localStorage.setItem(key, JSON.stringify(val));
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function safeSessionGet(key) {
+      try {
+        const raw = window.sessionStorage.getItem(key);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSessionSet(key, val) {
+      try {
+        if (val === null || val === undefined) {
+          window.sessionStorage.removeItem(key);
+        } else {
+          window.sessionStorage.setItem(key, JSON.stringify(val));
+        }
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // 1-year cookie backup for mobile Safari / WebViews / HTTPS iframes
+    function setPersistentCookie(name, valueObj) {
+      try {
+        const encoded = encodeURIComponent(JSON.stringify(valueObj));
+        const exp = new Date(Date.now() + 31536000 * 1000).toUTCString();
+        const isHttps = window.location.protocol === "https:";
+        const inIframe = window.self !== window.top;
+        if (isHttps && inIframe) {
+          document.cookie = `${name}=${encoded}; expires=${exp}; max-age=31536000; path=/; SameSite=None; Secure`;
+        } else {
+          document.cookie = `${name}=${encoded}; expires=${exp}; max-age=31536000; path=/; SameSite=Lax${isHttps ? "; Secure" : ""}`;
+        }
+      } catch (e) {}
+    }
+
+    function getPersistentCookie(name) {
+      try {
+        const prefix = name + "=";
+        const parts = (document.cookie || "").split(";");
+        for (let i = 0; i < parts.length; i++) {
+          const item = parts[i].trim();
+          if (item.startsWith(prefix)) {
+            return JSON.parse(decodeURIComponent(item.slice(prefix.length)));
+          }
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function clearPersistentCookie(name) {
+      try {
+        const isHttps = window.location.protocol === "https:";
+        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=/; SameSite=Lax`;
+        if (isHttps) {
+          document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; max-age=0; path=/; SameSite=None; Secure`;
+        }
+      } catch (e) {}
+    }
+
+    // IndexedDB persistent backup (resilient on mobile Safari / Chrome / WebViews)
+    function openIdb() {
+      return new Promise(resolve => {
+        if (!("indexedDB" in window)) { resolve(null); return; }
+        let settled = false;
+        const timer = setTimeout(() => { if (!settled) { settled = true; resolve(null); } }, 1500);
+        try {
+          const req = window.indexedDB.open("cm220_library_db", 1);
+          req.onupgradeneeded = () => {
+            try {
+              const db = req.result;
+              if (!db.objectStoreNames.contains("kv")) db.createObjectStore("kv");
+            } catch (e) {}
+          };
+          req.onsuccess = () => {
+            if (!settled) { settled = true; clearTimeout(timer); resolve(req.result); }
+          };
+          req.onerror = () => {
+            if (!settled) { settled = true; clearTimeout(timer); resolve(null); }
+          };
+        } catch (e) {
+          if (!settled) { settled = true; clearTimeout(timer); resolve(null); }
+        }
+      });
+    }
+
+    async function idbGet(key) {
+      const db = await openIdb();
+      if (!db) return null;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction("kv", "readonly");
+          const req = tx.objectStore("kv").get(key);
+          req.onsuccess = () => resolve(req.result ?? null);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    async function idbSet(key, val) {
+      const db = await openIdb();
+      if (!db) return false;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction("kv", "readwrite");
+          tx.objectStore("kv").put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) { resolve(false); }
+      });
+    }
+
+    async function idbDelete(key) {
+      const db = await openIdb();
+      if (!db) return false;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction("kv", "readwrite");
+          tx.objectStore("kv").delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (e) { resolve(false); }
+      });
+    }
+
+    function isRestrictedEmbedHost() {
+      const host = (window.location.hostname || "").toLowerCase();
+      const href = (window.location.href || "").toLowerCase();
+      return (
+        host.includes("googleusercontent.com") ||
+        host.includes("atari-embeds") ||
+        href.includes("inner-frame-minified") ||
+        window.location.origin === "null" ||
+        window.location.protocol === "about:" ||
+        window.location.protocol === "blob:" ||
+        window.location.protocol === "data:"
+      );
+    }
+
+    function isGoogleSitesEmbed() {
+      const host = (window.location.hostname || "").toLowerCase();
+      const href = (window.location.href || "").toLowerCase();
+      const ref = (document.referrer || "").toLowerCase();
+      return (
+        host.includes("googleusercontent.com") ||
+        host.includes("atari-embeds") ||
+        href.includes("inner-frame-minified") ||
+        ref.includes("sites.google.com")
+      );
+    }
+
+    function applyGoogleSitesEmbedLayout() {
+      if (isGoogleSitesEmbed()) {
+        document.body.classList.add("gsites-embed");
+      }
+    }
+
+    function getStorageDiagnostics() {
+      const lsOk = canUsePersistentStorage();
+      let cookieOk = false;
+      try {
+        document.cookie = "__cm220_ck__=1; max-age=60; path=/; SameSite=Lax";
+        cookieOk = (document.cookie || "").includes("__cm220_ck__=1");
+        document.cookie = "__cm220_ck__=; max-age=0; path=/; SameSite=Lax";
+      } catch (e) {}
+      const inIframe = (() => { try { return window.self !== window.top; } catch (e) { return true; } })();
+      const isGoogleEmbed = isRestrictedEmbedHost();
+      const isOpaque = window.location.origin === "null" || window.location.protocol === "about:" || window.location.protocol === "blob:" || window.location.protocol === "data:";
+      return { lsOk, cookieOk, inIframe, isOpaque, isGoogleEmbed };
+    }
+
+    // window.name fallback (survives page refresh even inside sandboxed iframes & file://)
+    function readWindowNameStore() {
+      try {
+        if (typeof window.name === "string" && window.name.startsWith("CM220_STORE:")) {
+          return JSON.parse(window.name.slice("CM220_STORE:".length));
+        }
+      } catch (e) {}
+      return {};
+    }
+
+    function writeWindowNameStore(patch) {
+      try {
+        const current = readWindowNameStore();
+        const next = { ...current, ...patch };
+        const serialized = "CM220_STORE:" + JSON.stringify(next);
+        if (serialized.length < 500000) {
+          window.name = serialized;
+        }
+      } catch (e) {}
+    }
+
+    // URL-safe Base64 (prevents +, /, = corruption in mobile browsers & KakaoTalk links)
+    function encodeUtf8Base64(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = "";
+      bytes.forEach(byte => { bin += String.fromCharCode(byte); });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeUtf8Base64(b64) {
+      let clean = decodeURIComponent(String(b64 || "").trim()).replace(/-/g, "+").replace(/_/g, "/");
+      while (clean.length % 4) clean += "=";
+      const bin = atob(clean);
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    let readSet = new Set();
+    let basketSet = new Set();
+    let favLibSet = new Set();
+    let memoMap = {};
+    let bannerDismissed = false;
+
+    let activeLibrary = null; // { nickname, docId, offlineOnly? }
+    let recentLibraries = []; // [{ nickname, docId }]
+    let stayLoggedIn = true;
+    let authModalMode = "login"; // 'login' | 'create'
+    const offlineLibraryStore = new Map();
+
+    let currentTab = "all";
+    let fDist = "all";
+    let fLib = "all";
+    let fAr = "all";
+    let fAge = "all";
+    let fSource = "all";
+    let fProb = "all";
+    let fCat = "all";
+    let fMode = "all";
+    let sortBy = "default";
+    let query = "";
+    let visibleLimit = 30;
+    let activeBookId = null;
+
+    let customDriveUrl = "";
+    let cloudState = "offline"; // 'connecting' | 'connected' | 'offline'
+    let cloudFailReason = "";
+    let saveDebounceTimer = null;
+
+    function getActiveDriveUrl() {
+      const hardcoded = (GOOGLE_DRIVE_WEBAPP_URL || "").trim();
+      if (hardcoded) return hardcoded;
+      return (customDriveUrl || "").trim();
+    }
+
+    function isHardcodedDriveMode() {
+      return Boolean((GOOGLE_DRIVE_WEBAPP_URL || "").trim());
+    }
+
+    // Call Google Apps Script Web App using CORS-safe text/plain POST (avoids OPTIONS preflight)
+    async function callDriveApi(bodyObj, overrideUrl) {
+      const url = (overrideUrl || getActiveDriveUrl()).trim();
+      if (!url) throw new Error("NO_DRIVE_URL");
+
+      const resp = await fetch(url, {
+        method: "POST",
+        mode: "cors",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(bodyObj)
+      });
+
+      if (!resp.ok) throw new Error("HTTP_" + resp.status);
+      const text = await resp.text();
+      const parsed = JSON.parse(text);
+      return parsed;
+    }
+
+    // Encode/decode compact state into URL hash as secondary refresh-safe fallback
+    function saveStateToHash() {
+      try {
+        // Never overwrite an explicit auto-login bookmark hash (#lib=...)
+        if ((window.location.hash || "").startsWith("#lib=")) return;
+
+        const diag = getStorageDiagnostics();
+        const isFile = window.location.protocol === "file:";
+        const needsHashSession = !diag.lsOk || isFile || diag.inIframe || diag.isOpaque;
+
+        // On normal top-level web pages with working localStorage, keep the URL clean for sharing
+        if (!needsHashSession) return;
+
+        const compact = {
+          n: activeLibrary ? activeLibrary.nickname : "",
+          r: [...readSet],
+          b: [...basketSet],
+          f: [...favLibSet],
+          m: memoMap,
+          g: bannerDismissed ? 1 : 0
+        };
+        if (activeLibrary && stayLoggedIn) {
+          compact.d = activeLibrary.docId;
+          compact.o = activeLibrary.offlineOnly ? 1 : 0;
+        }
+        const encoded = encodeUtf8Base64(compact);
+        if (encoded.length < 16000) {
+          try {
+            window.history.replaceState(null, "", "#cm=" + encoded);
+          } catch (e) {
+            window.location.hash = "cm=" + encoded;
+          }
+        }
+      } catch (e) {}
+    }
+
+    function loadStateFromHash() {
+      try {
+        // 1. Check query parameter (?lib=...) first (survives mobile in-app browsers & home-screen bookmarks)
+        const params = new URLSearchParams(window.location.search || "");
+        const qLib = params.get("lib");
+        if (qLib) {
+          const libInfo = decodeUtf8Base64(qLib);
+          if (libInfo && libInfo.d && libInfo.n) {
+            activeLibrary = { nickname: String(libInfo.n), docId: String(libInfo.d), offlineOnly: false };
+            stayLoggedIn = true;
+            addRecentLibrary(activeLibrary.nickname, activeLibrary.docId);
+            saveSessionLocally();
+            return true;
+          }
+        }
+
+        // 2. Check direct auto-login hash (#lib=...)
+        const h = window.location.hash || "";
+        if (h.startsWith("#lib=")) {
+          const libInfo = decodeUtf8Base64(h.slice(5));
+          if (libInfo && libInfo.d && libInfo.n) {
+            activeLibrary = { nickname: String(libInfo.n), docId: String(libInfo.d), offlineOnly: false };
+            stayLoggedIn = true;
+            addRecentLibrary(activeLibrary.nickname, activeLibrary.docId);
+            saveSessionLocally();
+            return true;
+          }
+          return false;
+        }
+
+        // 3. Check compact hash fallback (#cm=...)
+        if (!h.startsWith("#cm=")) return false;
+        const parsed = decodeUtf8Base64(h.slice(4));
+        if (!parsed || typeof parsed !== "object") return false;
+        if (parsed.d && parsed.n && !activeLibrary) {
+          activeLibrary = { nickname: String(parsed.n), docId: String(parsed.d), offlineOnly: Boolean(parsed.o) };
+          addRecentLibrary(activeLibrary.nickname, activeLibrary.docId);
+        }
+        readSet = new Set(Array.isArray(parsed.r) ? parsed.r : []);
+        basketSet = new Set(Array.isArray(parsed.b) ? parsed.b : []);
+        favLibSet = new Set(Array.isArray(parsed.f) ? parsed.f : []);
+        memoMap = (parsed.m && typeof parsed.m === "object") ? parsed.m : {};
+        bannerDismissed = Boolean(parsed.g);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function fallbackHash(str) {
+      let h1 = 0xdeadbeef ^ str.length, h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return "lib_" + (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+    }
+
+    async function hashLibraryKey(nickname, pin) {
+      const normalized = nickname.trim().toLowerCase().replace(/\s+/g, "") + "::" + pin.trim();
+      try {
+        if (window.crypto && window.crypto.subtle) {
+          const data = new TextEncoder().encode(normalized);
+          const buf = await window.crypto.subtle.digest("SHA-256", data);
+          const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+          return "lib_" + hex.slice(0, 32);
+        }
+      } catch (e) {}
+      return fallbackHash(normalized);
+    }
+
+    function saveOfflineLibsToStorage() {
+      const obj = {};
+      offlineLibraryStore.forEach((val, key) => { obj[key] = val; });
+      safeStorageSet(LS_KEYS.OFFLINE_LIBS, obj);
+      writeWindowNameStore({ offlineLibs: obj });
+      idbSet(LS_KEYS.OFFLINE_LIBS, obj);
+    }
+
+    function loadOfflineLibsFromStorage() {
+      const obj = safeStorageGet(LS_KEYS.OFFLINE_LIBS) || readWindowNameStore().offlineLibs;
+      if (obj && typeof obj === "object") {
+        Object.entries(obj).forEach(([k, v]) => offlineLibraryStore.set(k, v));
+      }
+    }
+
+    function saveSessionLocally() {
+      const sessObj = {
+        activeLibrary: activeLibrary ? { nickname: activeLibrary.nickname, docId: activeLibrary.docId, offlineOnly: Boolean(activeLibrary.offlineOnly) } : null,
+        recentLibraries: recentLibraries.slice(0, 5),
+        stayLoggedIn: Boolean(stayLoggedIn)
+      };
+
+      // Always keep tab-refresh layers updated
+      safeSessionSet(LS_KEYS.SESSION, sessObj);
+      writeWindowNameStore({ session: sessObj });
+
+      if (stayLoggedIn && sessObj.activeLibrary) {
+        safeStorageSet(LS_KEYS.SESSION, sessObj);
+        idbSet(LS_KEYS.SESSION, sessObj);
+        setPersistentCookie("cm220_sess", {
+          a: { n: sessObj.activeLibrary.nickname, d: sessObj.activeLibrary.docId, o: sessObj.activeLibrary.offlineOnly ? 1 : 0 },
+          r: sessObj.recentLibraries.slice(0, 3).map(x => ({ n: x.nickname, d: x.docId }))
+        });
+      } else if (!sessObj.activeLibrary) {
+        const loggedOutObj = { activeLibrary: null, recentLibraries: sessObj.recentLibraries, stayLoggedIn: true };
+        safeStorageSet(LS_KEYS.SESSION, loggedOutObj);
+        idbSet(LS_KEYS.SESSION, loggedOutObj);
+        clearPersistentCookie("cm220_sess");
+      } else {
+        // User unchecked "Keep logged in": only survive refresh in current tab, not across browser restarts
+        const tempOutObj = { activeLibrary: null, recentLibraries: sessObj.recentLibraries, stayLoggedIn: false };
+        safeStorageSet(LS_KEYS.SESSION, tempOutObj);
+        idbSet(LS_KEYS.SESSION, tempOutObj);
+        clearPersistentCookie("cm220_sess");
+      }
+    }
+
+    function loadSessionLocally() {
+      // 1. localStorage (persistent across restarts)
+      const ls = safeStorageGet(LS_KEYS.SESSION);
+      if (ls && ls.activeLibrary && ls.activeLibrary.docId) return ls;
+
+      // 2. 1-year Cookie backup (persistent on iOS Safari / WebView)
+      const ck = getPersistentCookie("cm220_sess");
+      if (ck && ck.a && ck.a.d) {
+        return {
+          activeLibrary: { nickname: ck.a.n, docId: ck.a.d, offlineOnly: Boolean(ck.a.o) },
+          recentLibraries: Array.isArray(ck.r) ? ck.r.map(x => ({ nickname: x.n, docId: x.d })) : [],
+          stayLoggedIn: true
+        };
+      }
+
+      // 3. sessionStorage (tab refresh)
+      const ss = safeSessionGet(LS_KEYS.SESSION);
+      if (ss && ss.activeLibrary && ss.activeLibrary.docId) return ss;
+
+      // 4. window.name (sandboxed iframe & file:// tab refresh)
+      const wn = readWindowNameStore().session;
+      if (wn && wn.activeLibrary && wn.activeLibrary.docId) return wn;
+
+      // Return recent libraries list even if logged out
+      return ls || ss || wn || null;
+    }
+
+    function updateCloudStatusUI() {
+      const bar = document.getElementById("cloudStatusBar");
+      const txt = document.getElementById("cloudStatusText");
+      const retryBtn = document.getElementById("cloudRetryBtn");
+      const drivePanel = document.getElementById("driveConfigPanel");
+      if (!bar || !txt || !retryBtn) return;
+
+      // Hide admin setup panel for regular parents once URL is embedded in the HTML file
+      if (drivePanel) {
+        drivePanel.classList.toggle("hidden", isHardcodedDriveMode());
+      }
+
+      bar.classList.remove("ok", "wait", "off");
+      if (cloudState === "connected") {
+        bar.classList.add("ok");
+        txt.textContent = "🟢 공유 구글 드라이브 연결됨 (별명 + 4자리 번호로 모바일·PC 동기화)";
+        retryBtn.classList.add("hidden");
+      } else if (cloudState === "connecting") {
+        bar.classList.add("wait");
+        txt.textContent = "🟡 공유 구글 드라이브에 연결하는 중...";
+        retryBtn.classList.add("hidden");
+      } else {
+        bar.classList.add("off");
+        txt.textContent = cloudFailReason || "🟠 현재 기기 자동저장 모드 (모바일·PC 연동은 아래 '관리자 설정' 참고)";
+        retryBtn.classList.toggle("hidden", !getActiveDriveUrl());
+      }
+    }
+
+    function setSyncStatus(state) {
+      const btn = document.getElementById("authBtn");
+      const icon = document.getElementById("authBtnIcon");
+      const lbl = document.getElementById("authBtnLabel");
+      if (!activeLibrary) {
+        btn.classList.remove("logged-in", "saving");
+        if (state === "saving") {
+          btn.classList.add("saving");
+          icon.textContent = "⏳";
+          lbl.textContent = "저장중";
+        } else if (cloudState === "connected") {
+          icon.textContent = "☁️";
+          lbl.textContent = "서재 로그인";
+        } else {
+          icon.textContent = "👤";
+          lbl.textContent = "서재";
+        }
+        return;
+      }
+      btn.classList.add("logged-in");
+      if (state === "syncing") {
+        btn.classList.remove("saving");
+        icon.textContent = "🔄";
+        lbl.textContent = activeLibrary.nickname;
+      } else if (state === "saving") {
+        btn.classList.add("saving");
+        icon.textContent = "⏳";
+        lbl.textContent = activeLibrary.nickname;
+      } else if (state === "offline" || activeLibrary.offlineOnly || cloudState !== "connected") {
+        btn.classList.remove("saving");
+        icon.textContent = "📱";
+        lbl.textContent = activeLibrary.nickname;
+      } else {
+        btn.classList.remove("saving");
+        icon.textContent = "☁️";
+        lbl.textContent = activeLibrary.nickname;
+      }
+    }
+
+    function getCurrentPayload(nicknameOverride) {
+      return {
+        nickname: nicknameOverride || (activeLibrary ? activeLibrary.nickname : "게스트"),
+        readIds: [...readSet],
+        basketIds: [...basketSet],
+        favLibs: [...favLibSet],
+        notes: { ...memoMap },
+        hideGuide: bannerDismissed,
+        updatedAt: Date.now()
+      };
+    }
+
+    function loadDataIntoState(d, mergeWithCurrent = false) {
+      if (!d || typeof d !== "object") return;
+      const incomingRead = Array.isArray(d.readIds) ? d.readIds : (Array.isArray(d.readBooks) ? d.readBooks : []);
+      const incomingBasket = Array.isArray(d.basketIds) ? d.basketIds : (Array.isArray(d.basket) ? d.basket : []);
+      const incomingFav = Array.isArray(d.favLibs) ? d.favLibs : (Array.isArray(d.favLibraries) ? d.favLibraries : []);
+      const incomingNotes = (d.notes && typeof d.notes === "object") ? d.notes : {};
+
+      if (mergeWithCurrent) {
+        incomingRead.forEach(id => readSet.add(id));
+        incomingBasket.forEach(id => basketSet.add(id));
+        incomingFav.forEach(id => favLibSet.add(id));
+        memoMap = { ...incomingNotes, ...memoMap };
+        bannerDismissed = bannerDismissed || Boolean(d.hideGuide ?? d.bannerDismissed);
+      } else {
+        readSet = new Set(incomingRead);
+        basketSet = new Set(incomingBasket);
+        favLibSet = new Set(incomingFav);
+        memoMap = { ...incomingNotes };
+        bannerDismissed = Boolean(d.hideGuide ?? d.bannerDismissed);
+      }
+    }
+
+    function hasGuestData() {
+      return readSet.size > 0 || basketSet.size > 0 || favLibSet.size > 0 || Object.keys(memoMap).some(k => memoMap[k] && memoMap[k].trim());
+    }
+
+    function applyStateToUI() {
+      document.getElementById("topBasketCount").textContent = basketSet.size;
+      document.getElementById("tabBasketCnt").textContent = basketSet.size;
+      document.getElementById("tabReadCnt").textContent = readSet.size;
+      document.getElementById("readProgressMini").textContent = `읽은 책 ${readSet.size} / ${BOOKS.length}`;
+
+      const banner = document.getElementById("guideBanner");
+      const filterBtn = document.getElementById("mobileFilterBtn");
+      banner.classList.toggle("hidden", bannerDismissed);
+      if (bannerDismissed) filterBtn.classList.remove("pulse-hint");
+
+      if (currentTab === "libraries") renderLibraryGuide();
+      else if (currentTab === "basket") renderBasketPage();
+      else renderCatalog();
+
+      if (activeBookId) {
+        updateDetailButtons(activeBookId);
+        const memoEl = document.getElementById("mMemo");
+        if (document.activeElement !== memoEl) {
+          memoEl.value = memoMap[activeBookId] || "";
+        }
+      }
+    }
+
+    async function persistState(immediate = true) {
+      applyStateToUI();
+
+      // 1. Always save immediately to localStorage + URL hash (guarantees refresh persistence!)
+      const payload = getCurrentPayload();
+      if (activeLibrary) {
+        offlineLibraryStore.set(activeLibrary.docId, payload);
+        saveOfflineLibsToStorage();
+      } else {
+        safeStorageSet(LS_KEYS.GUEST, payload);
+      }
+      saveStateToHash();
+
+      const msgEl = document.getElementById("memoSavedMsg");
+
+      // 2. If logged into a family library & Google Drive is connected, sync to Google Drive Sheet
+      if (!activeLibrary || activeLibrary.offlineOnly || cloudState !== "connected" || !getActiveDriveUrl()) {
+        setSyncStatus(activeLibrary ? "offline" : "guest");
+        if (msgEl) {
+          msgEl.textContent = activeLibrary
+            ? `${activeLibrary.nickname} 서재 기기 저장됨 ✓`
+            : "현재 기기에 자동 저장됨 ✓";
+        }
+        return;
+      }
+
+      setSyncStatus("saving");
+      const doSave = async () => {
+        try {
+          const res = await callDriveApi({
+            action: "save",
+            docId: activeLibrary.docId,
+            payload: getCurrentPayload()
+          });
+          if (res && res.ok) {
+            setSyncStatus("saved");
+            if (msgEl) msgEl.textContent = `${activeLibrary.nickname} 서재 구글 드라이브 저장됨 ✓`;
+          } else {
+            throw new Error((res && res.error) || "SAVE_FAILED");
+          }
+        } catch (err) {
+          console.error("Google Drive save error:", err);
+          setSyncStatus("offline");
+          if (msgEl) msgEl.textContent = "기기 저장됨 (드라이브 동기화 일시 지연)";
+        }
+      };
+
+      clearTimeout(saveDebounceTimer);
+      if (immediate) await doSave();
+      else saveDebounceTimer = setTimeout(doSave, 550);
+    }
+
+    function addRecentLibrary(nickname, docId) {
+      recentLibraries = recentLibraries.filter(r => r.docId !== docId);
+      recentLibraries.unshift({ nickname, docId });
+      if (recentLibraries.length > 5) recentLibraries = recentLibraries.slice(0, 5);
+    }
+
+    async function verifyDriveConnection(overrideUrl) {
+      const targetUrl = (overrideUrl || getActiveDriveUrl()).trim();
+      if (!targetUrl) {
+        cloudState = "offline";
+        cloudFailReason = "";
+        updateCloudStatusUI();
+        setSyncStatus(activeLibrary ? "offline" : "guest");
+        return false;
+      }
+
+      cloudState = "connecting";
+      cloudFailReason = "";
+      updateCloudStatusUI();
+
+      try {
+        const res = await callDriveApi({ action: "ping" }, targetUrl);
+        if (res && res.ok) {
+          cloudState = "connected";
+          updateCloudStatusUI();
+          setSyncStatus(activeLibrary ? "saved" : "guest");
+          return true;
+        }
+        throw new Error((res && res.error) || "INVALID_RESPONSE");
+      } catch (err) {
+        console.error("Google Drive ping failed:", err);
+        cloudState = "offline";
+        cloudFailReason = "🟠 구글 드라이브 연결 실패 — 웹 앱 배포 시 액세스 권한을 '모든 사용자'로 설정했는지 확인해 주세요.";
+        updateCloudStatusUI();
+        setSyncStatus(activeLibrary ? "offline" : "guest");
+        return false;
+      }
+    }
+
+    async function syncFromDriveNow(silent = false) {
+      if (!activeLibrary || !getActiveDriveUrl()) return;
+      if (cloudState !== "connected") {
+        const ok = await verifyDriveConnection();
+        if (!ok) {
+          if (!silent) showToast("구글 드라이브에 연결할 수 없습니다.");
+          return;
+        }
+      }
+      setSyncStatus("saving");
+      try {
+        const res = await callDriveApi({ action: "get", docId: activeLibrary.docId });
+        if (res && res.ok && res.data) {
+          activeLibrary.offlineOnly = false;
+          loadDataIntoState(res.data, false);
+          offlineLibraryStore.set(activeLibrary.docId, getCurrentPayload());
+          saveOfflineLibsToStorage();
+          saveSessionLocally();
+          applyStateToUI();
+          saveStateToHash();
+          setSyncStatus("saved");
+          if (!silent) showToast(`☁️ '${activeLibrary.nickname}' 서재의 최신 기록을 불러왔습니다!`);
+        } else {
+          setSyncStatus("saved");
+        }
+      } catch (err) {
+        console.error("Sync pull error:", err);
+        setSyncStatus("offline");
+        if (!silent) showToast("최신 기록을 불러오는 중 오류가 발생했습니다.");
+      }
+    }
+
+    async function applyDriveUrl() {
+      const url = document.getElementById("driveUrlInput").value.trim();
+      document.getElementById("authErrBox").classList.add("hidden");
+      if (!url || !url.startsWith("https://script.google.com/")) {
+        showAuthError("올바른 구글 Apps Script 웹 앱 URL(https://script.google.com/macros/s/.../exec)을 입력해 주세요.");
+        return;
+      }
+
+      const ok = await verifyDriveConnection(url);
+      if (ok) {
+        customDriveUrl = url;
+        safeStorageSet(LS_KEYS.TEST_DRIVE_URL, url);
+        showToast("🟢 내 구글 드라이브와 성공적으로 연결되었습니다! 이제 서재를 만들어 테스트해 보세요.");
+        if (activeLibrary && activeLibrary.offlineOnly) {
+          activeLibrary.offlineOnly = false;
+          saveSessionLocally();
+          await persistState(true);
+        }
+      } else {
+        showAuthError("구글 드라이브 웹 앱에 연결할 수 없습니다. 배포 유형이 '웹 앱'이고 액세스 권한이 '모든 사용자(Anyone)'인지 확인해 주세요.");
+      }
+    }
+
+    function copyAppsScriptCode() {
+      copyText(APPS_SCRIPT_TEMPLATE);
+      showToast("📋 Apps Script 코드가 복사되었습니다! 스프레드시트 > 확장 프로그램 > Apps Script에 붙여넣으세요.");
+    }
+
+    function copyDriveConfigSnippet() {
+      const url = document.getElementById("driveUrlInput").value.trim() || getActiveDriveUrl();
+      if (!url) {
+        showToast("먼저 웹 앱 URL을 입력칸에 붙여넣어 주세요.");
+        return;
+      }
+      const snippet = `const GOOGLE_DRIVE_WEBAPP_URL = "${url}";`;
+      copyText(snippet);
+      showToast("📋 공유 파일용 코드가 복사되었습니다! HTML 파일의 GOOGLE_DRIVE_WEBAPP_URL 줄에 덮어쓰기 후 공유하세요.");
+    }
+
+    async function retryCloudConnect() {
+      const ok = await verifyDriveConnection();
+      if (ok) {
+        showToast("☁️ 구글 드라이브에 다시 연결되었습니다!");
+        if (activeLibrary) {
+          activeLibrary.offlineOnly = false;
+          saveSessionLocally();
+          await persistState(true);
+        }
+      } else {
+        showToast("구글 드라이브 연결에 실패했습니다. 웹 앱 URL과 배포 권한을 확인해 주세요.");
+      }
+    }
+
+    function openAuthModal() {
+      document.getElementById("authErrBox").classList.add("hidden");
+      document.getElementById("authNickname").value = "";
+      document.getElementById("authPin").value = "";
+      const urlInput = document.getElementById("driveUrlInput");
+      if (urlInput && !urlInput.value && getActiveDriveUrl()) {
+        urlInput.value = getActiveDriveUrl();
+      }
+      updateCloudStatusUI();
+
+      const activeBox = document.getElementById("authActiveBox");
+      const refreshBtn = document.getElementById("authRefreshBtn");
+      const subTxt = document.getElementById("authActiveSub");
+      if (activeLibrary) {
+        activeBox.classList.remove("hidden");
+        const isCloud = !activeLibrary.offlineOnly && cloudState === "connected";
+        const keepLabel = stayLoggedIn ? "자동 로그인 유지 중" : "현재 탭 유지 중";
+        subTxt.textContent = isCloud
+          ? `현재 연결된 서재 (${keepLabel} · 구글 드라이브 동기화)`
+          : `현재 연결된 서재 (${keepLabel} · 이 기기 저장)`;
+        document.getElementById("authActiveName").textContent = `🌿 ${activeLibrary.nickname} 서재`;
+        refreshBtn.classList.toggle("hidden", !isCloud);
+      } else {
+        activeBox.classList.add("hidden");
+      }
+
+      const stayChk = document.getElementById("authStayLoggedIn");
+      if (stayChk) stayChk.checked = stayLoggedIn;
+
+      renderRecentLibraries();
+      switchAuthTab(activeLibrary ? "login" : (hasGuestData() ? "create" : "login"));
+
+      lockPageScroll();
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    let savedScrollY = 0;
+    let isScrollLocked = false;
+
+    function isEmbeddedMobile() {
+      let inIframe = false;
+      try { inIframe = window.self !== window.top; } catch (e) { inIframe = true; }
+      return inIframe && window.innerWidth < 1024;
+    }
+
+    function lockPageScroll() {
+      if (!isScrollLocked) {
+        savedScrollY = window.scrollY || window.pageYOffset || 0;
+        isScrollLocked = true;
+      }
+      // On mobile embedded iframes (e.g., Google Sites), avoid locking body overflow
+      // so iOS Safari does not push focus-scroll onto the parent site's header bar.
+      if (!isEmbeddedMobile()) {
+        document.body.style.overflow = "hidden";
+      }
+    }
+
+    function hasAnyOverlayOpen() {
+      return (
+        document.getElementById("authModal").classList.contains("open") ||
+        document.getElementById("detailModal").classList.contains("open") ||
+        document.getElementById("filterPanel").classList.contains("open")
+      );
+    }
+
+    function forceTopBarRepaint() {
+      const bar = document.getElementById("topBar");
+      if (!bar) return;
+      bar.style.transform = "translate3d(0, 0.5px, 0)";
+      void bar.offsetHeight;
+      requestAnimationFrame(() => {
+        bar.style.transform = "translate3d(0, 0, 0)";
+      });
+    }
+
+    function recoverMobileViewport(snapToTop = false) {
+      dismissMobileKeyboard();
+      const applyFix = () => {
+        if (snapToTop) {
+          window.scrollTo(0, 0);
+          const anchor = document.getElementById("topAnchor");
+          if (anchor && typeof anchor.scrollIntoView === "function") {
+            try {
+              anchor.scrollIntoView({ block: "start", behavior: "instant" });
+            } catch (e) {
+              try { anchor.scrollIntoView(true); } catch (e2) {}
+            }
+          }
+        } else {
+          window.scrollTo(0, savedScrollY);
+        }
+        forceTopBarRepaint();
+      };
+      requestAnimationFrame(applyFix);
+      setTimeout(applyFix, 90);
+      setTimeout(applyFix, 320);
+    }
+
+    function unlockPageScroll(snapToTop = false) {
+      if (hasAnyOverlayOpen()) return;
+      document.body.style.overflow = "";
+      isScrollLocked = false;
+      recoverMobileViewport(snapToTop);
+    }
+
+    function dismissMobileKeyboard() {
+      try {
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+          document.activeElement.blur();
+        }
+      } catch (e) {}
+    }
+
+    function closeAuthModal(snapToTop = false) {
+      dismissMobileKeyboard();
+      document.getElementById("authModal").classList.remove("open");
+      unlockPageScroll(Boolean(snapToTop));
+    }
+
+    function switchAuthTab(mode) {
+      authModalMode = mode;
+      document.getElementById("authTabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("authTabCreate").classList.toggle("active", mode === "create");
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "기존 서재 열기" : "새 서재 만들기";
+      document.getElementById("authErrBox").classList.add("hidden");
+
+      const migrateWrap = document.getElementById("authMigrateWrap");
+      const showMigrate = (mode === "create" && !activeLibrary && hasGuestData());
+      migrateWrap.classList.toggle("hidden", !showMigrate);
+    }
+
+    function showAuthError(msg) {
+      const box = document.getElementById("authErrBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    async function handleAuthSubmit() {
+      dismissMobileKeyboard();
+      const nickname = document.getElementById("authNickname").value.trim();
+      const pin = document.getElementById("authPin").value.trim();
+      const stayChk = document.getElementById("authStayLoggedIn");
+      stayLoggedIn = stayChk ? Boolean(stayChk.checked) : true;
+      document.getElementById("authErrBox").classList.add("hidden");
+
+      if (!nickname) { showAuthError("아이 별명을 입력해 주세요."); return; }
+      if (!/^\d{4}$/.test(pin)) { showAuthError("비밀번호는 숫자 4자리로 입력해 주세요."); return; }
+
+      const btn = document.getElementById("authSubmitBtn");
+      btn.disabled = true;
+      btn.textContent = "확인 중...";
+
+      try {
+        const docId = await hashLibraryKey(nickname, pin);
+        const hasDrive = Boolean(getActiveDriveUrl());
+        const driveReady = hasDrive && (cloudState === "connected" || await verifyDriveConnection());
+
+        // Local-only mode when admin hasn't linked Google Drive yet
+        if (!driveReady) {
+          if (authModalMode === "login") {
+            if (!offlineLibraryStore.has(docId)) {
+              showAuthError("이 기기에 저장된 서재가 없습니다. '새 서재 만들기'를 누르거나 관리자 설정에서 구글 드라이브를 연결해 주세요.");
+              return;
+            }
+            loadDataIntoState(offlineLibraryStore.get(docId));
+          } else {
+            const migrate = !activeLibrary && document.getElementById("authMigrateCheck").checked && hasGuestData();
+            const payload = migrate
+              ? getCurrentPayload(nickname)
+              : { nickname, readIds: [], basketIds: [], favLibs: [], notes: {}, hideGuide: false, updatedAt: Date.now() };
+            offlineLibraryStore.set(docId, payload);
+            saveOfflineLibsToStorage();
+            loadDataIntoState(payload);
+          }
+          activeLibrary = { nickname, docId, offlineOnly: true };
+          addRecentLibrary(nickname, docId);
+          saveSessionLocally();
+          setSyncStatus("offline");
+          applyStateToUI();
+          saveStateToHash();
+          closeAuthModal(true);
+          showToast(`📱 '${nickname}' 서재를 열었습니다! 이 기기에 자동 저장됩니다.`);
+          return;
+        }
+
+        // Google Drive Sync Mode
+        if (authModalMode === "login") {
+          const res = await callDriveApi({ action: "get", docId });
+          if (!res || !res.ok) {
+            showAuthError("일치하는 서재가 없습니다. 별명/비밀번호를 확인하거나 '새 서재 만들기'를 눌러주세요.");
+            return;
+          }
+          activeLibrary = { nickname, docId, offlineOnly: false };
+          addRecentLibrary(nickname, docId);
+          loadDataIntoState(res.data || {}, false);
+          offlineLibraryStore.set(docId, getCurrentPayload(nickname));
+          saveOfflineLibsToStorage();
+          saveSessionLocally();
+          setSyncStatus("saved");
+          applyStateToUI();
+          saveStateToHash();
+          closeAuthModal(true);
+          showToast(`☁️ '${nickname}' 서재를 열었습니다! 구글 드라이브와 자동 동기화됩니다.`);
+        } else {
+          const migrate = !activeLibrary && document.getElementById("authMigrateCheck").checked && hasGuestData();
+          const initialPayload = {
+            nickname: nickname,
+            readIds: migrate ? [...readSet] : [],
+            basketIds: migrate ? [...basketSet] : [],
+            favLibs: migrate ? [...favLibSet] : [],
+            notes: migrate ? { ...memoMap } : {},
+            hideGuide: migrate ? bannerDismissed : false,
+            createdAt: Date.now(),
+            updatedAt: Date.now()
+          };
+          const res = await callDriveApi({ action: "create", docId, payload: initialPayload });
+          if (!res || !res.ok) {
+            if (res && res.error === "ALREADY_EXISTS") {
+              showAuthError("이미 같은 별명과 비밀번호로 만들어진 서재가 있습니다. '기존 서재 열기'를 이용해 주세요.");
+            } else {
+              showAuthError("새 서재 생성 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+            }
+            return;
+          }
+          activeLibrary = { nickname, docId, offlineOnly: false };
+          addRecentLibrary(nickname, docId);
+          loadDataIntoState(initialPayload, false);
+          offlineLibraryStore.set(docId, initialPayload);
+          saveOfflineLibsToStorage();
+          saveSessionLocally();
+          setSyncStatus("saved");
+          applyStateToUI();
+          saveStateToHash();
+          closeAuthModal(true);
+          showToast(`🎉 '${nickname}' 새 서재를 만들었습니다! 다른 기기에서도 같은 코드로 열어 보세요.`);
+        }
+      } catch (err) {
+        console.error("Auth submit error:", err);
+        showAuthError("서재 연결 중 네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = authModalMode === "login" ? "기존 서재 열기" : "새 서재 만들기";
+      }
+    }
+
+    function renderRecentLibraries() {
+      const wrap = document.getElementById("recentLibsWrap");
+      const list = document.getElementById("recentLibsList");
+      if (!recentLibraries.length) {
+        wrap.classList.add("hidden");
+        return;
+      }
+      wrap.classList.remove("hidden");
+      list.innerHTML = recentLibraries.map((item, idx) => {
+        const isCurr = activeLibrary && activeLibrary.docId === item.docId;
+        return `<button type="button" class="recent-chip ${isCurr ? "current" : ""}" onclick="switchRecentLibrary(${idx})">${isCurr ? "✓ " : "🌿 "}${item.nickname}</button>`;
+      }).join("");
+    }
+
+    async function switchRecentLibrary(idx) {
+      const item = recentLibraries[idx];
+      if (!item) return;
+
+      if (getActiveDriveUrl()) {
+        const ok = cloudState === "connected" || await verifyDriveConnection();
+        if (ok) {
+          try {
+            const res = await callDriveApi({ action: "get", docId: item.docId });
+            if (res && res.ok) {
+              activeLibrary = { nickname: item.nickname, docId: item.docId, offlineOnly: false };
+              loadDataIntoState(res.data || {}, false);
+              offlineLibraryStore.set(item.docId, getCurrentPayload(item.nickname));
+              saveOfflineLibsToStorage();
+              saveSessionLocally();
+              setSyncStatus("saved");
+              applyStateToUI();
+              saveStateToHash();
+              closeAuthModal(true);
+              showToast(`☁️ '${item.nickname}' 서재로 전환했습니다!`);
+              return;
+            }
+          } catch (e) {}
+        }
+      }
+
+      if (offlineLibraryStore.has(item.docId)) {
+        activeLibrary = { nickname: item.nickname, docId: item.docId, offlineOnly: true };
+        loadDataIntoState(offlineLibraryStore.get(item.docId));
+        saveSessionLocally();
+        setSyncStatus("offline");
+        applyStateToUI();
+        saveStateToHash();
+        closeAuthModal(true);
+        showToast(`📱 '${item.nickname}' 서재로 전환했습니다.`);
+      } else {
+        showToast("해당 서재 기록을 불러올 수 없습니다.");
+      }
+    }
+
+    async function logoutLibrary() {
+      activeLibrary = null;
+      readSet = new Set();
+      basketSet = new Set();
+      favLibSet = new Set();
+      memoMap = {};
+      saveSessionLocally();
+      clearPersistentCookie("cm220_sess");
+      safeSessionSet(LS_KEYS.SESSION, null);
+      writeWindowNameStore({ session: null });
+      await idbDelete(LS_KEYS.SESSION);
+
+      const guestData = safeStorageGet(LS_KEYS.GUEST);
+      if (guestData) loadDataIntoState(guestData, false);
+
+      setSyncStatus("guest");
+      applyStateToUI();
+      try {
+        const cleanUrl = new URL(window.location.href);
+        cleanUrl.searchParams.delete("lib");
+        cleanUrl.hash = "";
+        window.history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search);
+      } catch (e) {}
+      closeAuthModal(true);
+      showToast("로그아웃되었습니다. 게스트 모드로 전환되었습니다.");
+    }
+
+    function copyAutoLoginLink() {
+      if (!activeLibrary) {
+        showToast("먼저 서재에 로그인해 주세요.");
+        return;
+      }
+      try {
+        const customBase = (PUBLIC_APP_URL || "").trim().split("#")[0].split("?")[0];
+        if (!customBase && isRestrictedEmbedHost()) {
+          showAuthError("구글 사이트 임베드 내부 주소는 사파리에서 직접 열 수 없습니다. 이 HTML 파일을 Netlify Drop(무료·30초)이나 GitHub Pages에 단독 배포한 주소에서 열어 주시면 자동 로그인과 전용 링크가 모두 정상 작동합니다.");
+          showToast("⚠️ 구글 사이트 임베드에서는 자동로그인 링크가 열리지 않습니다.");
+          return;
+        }
+        const base = customBase || window.location.href.split("#")[0].split("?")[0];
+        if (!base || base.startsWith("about:") || base.startsWith("blob:")) {
+          showToast("배포된 웹 주소에서 열었을 때 자동로그인 링크를 복사할 수 있습니다.");
+          return;
+        }
+        const token = encodeUtf8Base64({ n: activeLibrary.nickname, d: activeLibrary.docId });
+        const link = (!customBase && window.location.protocol === "file:")
+          ? `${base}#lib=${token}`
+          : `${base}?lib=${token}`;
+        copyText(link);
+        showToast(`🔗 '${activeLibrary.nickname}' 전용 자동로그인 링크가 복사되었습니다! 홈 화면·북마크에 저장해 쓰세요.`);
+      } catch (e) {
+        showToast("자동로그인 링크 생성 중 오류가 발생했습니다.");
+      }
+    }
+
+    function copySyncCode() {
+      try {
+        const compact = {
+          n: activeLibrary ? activeLibrary.nickname : "게스트",
+          r: [...readSet],
+          b: [...basketSet],
+          f: [...favLibSet],
+          m: memoMap
+        };
+        const code = "CM220-" + encodeUtf8Base64(compact);
+        document.getElementById("syncCodeInput").value = code;
+        copyText(code);
+        showToast("📋 동기화 코드가 복사되었습니다! 다른 기기에 붙여넣어 적용하세요.");
+      } catch (e) {
+        showToast("동기화 코드 생성 중 오류가 발생했습니다.");
+      }
+    }
+
+    function applySyncCode() {
+      const raw = document.getElementById("syncCodeInput").value.trim();
+      if (!raw || !raw.startsWith("CM220-")) {
+        showToast("올바른 CM220- 동기화 코드를 붙여넣어 주세요.");
+        return;
+      }
+      try {
+        const parsed = decodeUtf8Base64(raw.slice(6));
+        readSet = new Set(Array.isArray(parsed.r) ? parsed.r : []);
+        basketSet = new Set(Array.isArray(parsed.b) ? parsed.b : []);
+        favLibSet = new Set(Array.isArray(parsed.f) ? parsed.f : []);
+        memoMap = (parsed.m && typeof parsed.m === "object") ? parsed.m : {};
+        persistState(true);
+        closeAuthModal();
+        showToast(`✅ '${parsed.n || "서재"}' 기록(${readSet.size}권 읽음, ${basketSet.size}권 바구니)을 성공적으로 불러왔습니다!`);
+      } catch (e) {
+        showToast("동기화 코드를 읽을 수 없습니다. 전체 코드가 빠짐없이 복사되었는지 확인해 주세요.");
+      }
+    }
+
+    async function initCloudSync() {
+      // 1. Restore saved test Drive URL & local libraries immediately (zero-flicker on refresh)
+      if (!isHardcodedDriveMode()) {
+        const savedUrl = safeStorageGet(LS_KEYS.TEST_DRIVE_URL);
+        if (typeof savedUrl === "string" && savedUrl.trim()) {
+          customDriveUrl = savedUrl.trim();
+        }
+      }
+      loadOfflineLibsFromStorage();
+
+      // Priority A: Explicit auto-login URL (?lib=... or #lib=...)
+      const hasDirectLibUrl =
+        (new URLSearchParams(window.location.search || "")).has("lib") ||
+        (window.location.hash || "").startsWith("#lib=");
+      if (hasDirectLibUrl) {
+        loadStateFromHash();
+      }
+
+      // Priority B: Synchronous 4-layer persisted session (localStorage -> Cookie -> sessionStorage -> window.name)
+      let savedSess = loadSessionLocally();
+
+      // Priority C: IndexedDB persistent backup (if synchronous layers were cleared by mobile WebView/Safari)
+      if (!activeLibrary && (!savedSess || !savedSess.activeLibrary || !savedSess.activeLibrary.docId)) {
+        const idbSess = await idbGet(LS_KEYS.SESSION);
+        if (idbSess && idbSess.activeLibrary && idbSess.activeLibrary.docId) {
+          savedSess = idbSess;
+        }
+      }
+
+      if (savedSess && Array.isArray(savedSess.recentLibraries) && recentLibraries.length === 0) {
+        recentLibraries = savedSess.recentLibraries;
+      }
+      if (savedSess && typeof savedSess.stayLoggedIn === "boolean") {
+        stayLoggedIn = savedSess.stayLoggedIn;
+      }
+
+      if (!activeLibrary && savedSess && savedSess.activeLibrary && savedSess.activeLibrary.docId) {
+        activeLibrary = savedSess.activeLibrary;
+      }
+
+      // Priority D: Hash fallback (#cm=...) for sandboxed iframe / file:// refreshes
+      if (!activeLibrary) {
+        const guestSaved = safeStorageGet(LS_KEYS.GUEST);
+        if (guestSaved) loadDataIntoState(guestSaved, false);
+        loadStateFromHash();
+      }
+
+      if (activeLibrary) {
+        if (!offlineLibraryStore.has(activeLibrary.docId)) {
+          const idbLibs = await idbGet(LS_KEYS.OFFLINE_LIBS);
+          if (idbLibs && typeof idbLibs === "object") {
+            Object.entries(idbLibs).forEach(([k, v]) => offlineLibraryStore.set(k, v));
+          }
+        }
+        if (offlineLibraryStore.has(activeLibrary.docId)) {
+          loadDataIntoState(offlineLibraryStore.get(activeLibrary.docId), false);
+        }
+        // Re-sync session across all layers so subsequent refreshes stay rock-solid
+        saveSessionLocally();
+      }
+
+      setSyncStatus(activeLibrary ? (getActiveDriveUrl() ? "syncing" : "offline") : "guest");
+      applyStateToUI();
+
+      // 2. If Google Drive Web App URL is configured, verify and pull latest family data
+      if (getActiveDriveUrl()) {
+        const ok = await verifyDriveConnection();
+        if (ok && activeLibrary) {
+          await syncFromDriveNow(true);
+        }
+      } else {
+        updateCloudStatusUI();
+      }
+    }
+
+    // =========================================================================
+    // 4. TOAST, CLIPBOARD & LIBRARY LAUNCH
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function copyText(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function openLibWithTitle(libId, title) {
+      const lib = LIBRARIES[libId];
+      if (!lib) return;
+      copyText(title);
+      showToast(`'${title}' 복사 완료! ${lib.short} 검색창에 붙여넣기 하세요.`);
+      window.open(lib.url, "_blank", "noopener,noreferrer");
+    }
+
+    function searchIntegrated(type) {
+      const book = BOOKS.find(b => b.id === activeBookId);
+      if (!book) return;
+      copyText(book.title);
+      const q = encodeURIComponent(book.title);
+      const urls = {
+        songpa: `https://www.splib.or.kr/intro/menu/10003/program/30001/plusSearchSimple.do?searchKeyword=${q}`,
+        gangnam: `https://library.gangnam.go.kr/`,
+        seocho: `https://www.seocholib.or.kr/`,
+        seoul: `https://lib.seoul.go.kr/search/tot/result?st=KWRD&si=TOTAL&q=${q}`
+      };
+      showToast(`'${book.title}' 복사 완료! 통합검색 창으로 이동합니다.`);
+      window.open(urls[type], "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // 5. FILTERING & SORTING ENGINE
+    // =========================================================================
+    function getArBadge(ar) {
+      if (ar === null || ar === undefined) return "";
+      if (ar < 3.0) return `<span class="tag tag-ar-g">🟢 AR ${ar.toFixed(1)}</span>`;
+      if (ar < 4.0) return `<span class="tag tag-ar-b">🔵 AR ${ar.toFixed(1)}</span>`;
+      if (ar < 5.0) return `<span class="tag tag-ar-p">🟣 AR ${ar.toFixed(1)}</span>`;
+      return `<span class="tag tag-ar-o">🟠 AR ${ar.toFixed(1)}</span>`;
+    }
+
+    function matchesBase(b) {
+      if (currentTab === "en" && b.lang !== "en") return false;
+      if (currentTab === "ko" && b.lang !== "ko") return false;
+      if (currentTab === "read" && !readSet.has(b.id)) return false;
+
+      if (fAr !== "all") {
+        if (b.ar === null) return false;
+        if (fAr === "under3" && b.ar >= 3.0) return false;
+        if (fAr === "3to4" && (b.ar < 3.0 || b.ar >= 4.0)) return false;
+        if (fAr === "4to5" && (b.ar < 4.0 || b.ar >= 5.0)) return false;
+        if (fAr === "over5" && b.ar < 5.0) return false;
+      }
+
+      if (fAge !== "all" && b.age !== fAge) return false;
+      if (fSource !== "all" && b.src !== fSource) return false;
+      if (fProb !== "all" && b.prob !== fProb) return false;
+      if (fCat !== "all" && b.cat !== fCat) return false;
+      if (fMode !== "all" && b.mode !== fMode) return false;
+
+      if (query) {
+        const arStr = b.ar !== null ? `ar ${b.ar.toFixed(1)}` : "";
+        const hay = `${b.id} ${b.title} ${b.author} ${b.cat} ${b.src} ${arStr} ${b.reason} ${b.narration}`.toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    }
+
+    function matchesLib(b) {
+      if (fLib !== "all") return b.libs.includes(fLib);
+      if (fDist === "fav") {
+        if (favLibSet.size === 0) return true;
+        return b.libs.some(id => favLibSet.has(id));
+      }
+      if (fDist !== "all") {
+        return b.libs.some(id => LIBRARIES[id] && LIBRARIES[id].dist === fDist);
+      }
+      return true;
+    }
+
+    function sortBooks(list) {
+      const copy = [...list];
+      if (sortBy === "ar_asc") {
+        copy.sort((a, b) => (a.ar ?? 99) - (b.ar ?? 99) || a.order - b.order);
+      } else if (sortBy === "ar_desc") {
+        copy.sort((a, b) => (b.ar ?? -1) - (a.ar ?? -1) || a.order - b.order);
+      } else if (sortBy === "title") {
+        copy.sort((a, b) => a.title.localeCompare(b.title, "ko"));
+      }
+      return copy;
+    }
+
+    function getActiveFilterChips() {
+      const chips = [];
+      if (fDist !== "all") {
+        const m = { songpa: "🟢 송파구", gangnam: "🔵 강남구", seocho: "🟠 서초구", fav: "⭐ 내 단골" };
+        chips.push({ k: "dist", label: m[fDist] });
+      }
+      if (fLib !== "all" && LIBRARIES[fLib]) chips.push({ k: "lib", label: `🏛️ ${LIBRARIES[fLib].short}` });
+      if (fAr !== "all") {
+        const am = { under3: "🟢 AR ~2.9", "3to4": "🔵 AR 3.0~3.9", "4to5": "🟣 AR 4.0~4.9", over5: "🟠 AR 5.0+" };
+        chips.push({ k: "ar", label: am[fAr] });
+      }
+      if (fAge !== "all") chips.push({ k: "age", label: fAge });
+      if (fSource !== "all") chips.push({ k: "src", label: fSource });
+      if (fProb !== "all") chips.push({ k: "prob", label: fProb === "매우 높음" ? "🟢 매우 높음" : "🟡 높음" });
+      if (fCat !== "all") chips.push({ k: "cat", label: fCat });
+      if (fMode !== "all") chips.push({ k: "mode", label: fMode });
+      return chips;
+    }
+
+    function removeChip(key) {
+      if (key === "dist") { fDist = "all"; fLib = "all"; }
+      else if (key === "lib") { fLib = "all"; }
+      else if (key === "ar") { fAr = "all"; document.getElementById("fAr").value = "all"; }
+      else if (key === "age") { fAge = "all"; document.getElementById("fAge").value = "all"; }
+      else if (key === "src") { fSource = "all"; document.getElementById("fSource").value = "all"; }
+      else if (key === "prob") { fProb = "all"; document.getElementById("fProb").value = "all"; }
+      else if (key === "cat") { fCat = "all"; document.getElementById("fCat").value = "all"; }
+      else if (key === "mode") { fMode = "all"; document.getElementById("fMode").value = "all"; }
+      visibleLimit = 30;
+      renderCatalog();
+    }
+
+    function setDistrict(dist) {
+      if (dist === "fav" && favLibSet.size === 0) {
+        showToast("먼저 '도서관 안내·백업' 탭에서 ⭐ 단골 도서관을 지정해 주세요.");
+        return;
+      }
+      fDist = dist;
+      fLib = "all";
+      visibleLimit = 30;
+      renderCatalog();
+    }
+
+    function toggleLibChip(libId) {
+      fLib = (fLib === libId) ? "all" : libId;
+      visibleLimit = 30;
+      renderCatalog();
+    }
+
+    function onFilterChange() {
+      fAr = document.getElementById("fAr").value;
+      fAge = document.getElementById("fAge").value;
+      fSource = document.getElementById("fSource").value;
+      fProb = document.getElementById("fProb").value;
+      fCat = document.getElementById("fCat").value;
+      fMode = document.getElementById("fMode").value;
+      visibleLimit = 30;
+      renderCatalog();
+    }
+
+    function onSortChange() {
+      sortBy = document.getElementById("sortSelect").value;
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      fDist = "all"; fLib = "all"; fAr = "all"; fAge = "all";
+      fSource = "all"; fProb = "all"; fCat = "all"; fMode = "all";
+      sortBy = "default"; query = ""; visibleLimit = 30;
+      document.getElementById("fAr").value = "all";
+      document.getElementById("fAge").value = "all";
+      document.getElementById("fSource").value = "all";
+      document.getElementById("fProb").value = "all";
+      document.getElementById("fCat").value = "all";
+      document.getElementById("fMode").value = "all";
+      document.getElementById("sortSelect").value = "default";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderCatalog();
+    }
+
+    // =========================================================================
+    // 6. RENDERING CATALOG, BASKET PAGE & LIBRARY GUIDE
+    // =========================================================================
+    function renderLibraryChips(baseBooks) {
+      document.querySelectorAll("#districtPills .dist-pill").forEach(btn => {
+        const d = btn.dataset.dist;
+        btn.className = "dist-pill";
+        if (d === fDist) btn.classList.add("act-" + d);
+      });
+
+      const container = document.getElementById("libraryChips");
+      const targetLibs = LIB_ORDER.filter(id => {
+        if (fDist === "all") return true;
+        if (fDist === "fav") return favLibSet.has(id);
+        return LIBRARIES[id].dist === fDist;
+      });
+
+      container.innerHTML = targetLibs.map(id => {
+        const lib = LIBRARIES[id];
+        const count = baseBooks.filter(b => b.libs.includes(id)).length;
+        const sel = fLib === id ? "selected" : "";
+        const star = favLibSet.has(id) ? "⭐ " : "";
+        return `<button class="lib-chip ${lib.dist} ${sel}" onclick="toggleLibChip('${id}')">${star}${lib.short} <span style="opacity:0.8">(${count})</span></button>`;
+      }).join("");
+    }
+
+    function renderCatalog() {
+      const baseBooks = BOOKS.filter(matchesBase);
+      renderLibraryChips(baseBooks);
+
+      const filtered = sortBooks(baseBooks.filter(matchesLib));
+      const chips = getActiveFilterChips();
+
+      const badge = document.getElementById("mobileFilterBadge");
+      const chipsBar = document.getElementById("activeChips");
+      if (chips.length > 0) {
+        badge.textContent = chips.length;
+        badge.classList.remove("hidden");
+        chipsBar.classList.remove("hidden");
+        chipsBar.innerHTML = chips.map(c => `<span class="a-chip">${c.label} <button onclick="removeChip('${c.k}')">×</button></span>`).join("");
+      } else {
+        badge.classList.add("hidden");
+        chipsBar.classList.add("hidden");
+        chipsBar.innerHTML = "";
+      }
+
+      document.getElementById("resultCount").textContent = `총 ${filtered.length}권`;
+      document.getElementById("drawerApplyBtn").textContent = `${filtered.length}권 결과 보기`;
+
+      const grid = document.getElementById("bookGrid");
+      const empty = document.getElementById("emptyState");
+      const pagWrap = document.getElementById("pagWrap");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        pagWrap.classList.add("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+      const slice = filtered.slice(0, visibleLimit);
+
+      grid.innerHTML = slice.map(b => {
+        const isRead = readSet.has(b.id);
+        const isBasket = basketSet.has(b.id);
+        const hasMemo = Boolean(memoMap[b.id] && memoMap[b.id].trim());
+        const probTag = b.prob === "매우 높음"
+          ? `<span class="tag tag-vh">🟢 소장확률 매우 높음</span>`
+          : `<span class="tag tag-hi">🟡 소장확률 높음</span>`;
+        const arTag = getArBadge(b.ar);
+        const safeTitle = b.title.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+
+        const libTags = b.libs.slice(0, 4).map(lid => {
+          const lib = LIBRARIES[lid];
+          if (!lib) return "";
+          return `<button class="lib-tag-btn ${lib.dist}" onclick="event.stopPropagation();openLibWithTitle('${lid}','${safeTitle}')">${lib.short}</button>`;
+        }).join("");
+
+        return `
+          <article class="book-card ${isRead ? "is-read" : ""}" onclick="openDetailModal('${b.id}')">
+            <div>
+              <div class="card-top">
+                <div class="badge-row">
+                  <span class="tag ${b.lang === "en" ? "tag-en" : "tag-ko"}">${b.lang === "en" ? "ENG" : "KOR"}</span>
+                  ${arTag}
+                  <span class="tag tag-age">${b.age}</span>
+                  <span class="tag tag-src">${SOURCES[b.src].label}</span>
+                </div>
+                <span style="font-size:10.5px;color:var(--muted);font-family:monospace;">${hasMemo ? "📝 " : ""}${b.id}</span>
+              </div>
+              <h3 class="card-title serif">${b.title}</h3>
+              <div class="card-author">${b.author} · ${b.cat} · ${b.mode}</div>
+              <div style="margin-top:6px;">${probTag}</div>
+              <p class="card-reason">${b.reason}</p>
+            </div>
+            <div>
+              <div class="card-libs">${libTags}</div>
+              <div class="card-actions" onclick="event.stopPropagation()">
+                <button class="act-btn ${isRead ? "read-on" : ""}" onclick="toggleRead('${b.id}')">${isRead ? "✓ 읽음" : "○ 읽음 체크"}</button>
+                <button class="act-btn ${isBasket ? "basket-on" : ""}" onclick="toggleBasket('${b.id}')">${isBasket ? "🧺 담김" : "+ 바구니"}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      if (filtered.length > visibleLimit) {
+        pagWrap.classList.remove("hidden");
+        document.getElementById("loadMoreBtn").textContent = `더 보기 (${slice.length} / ${filtered.length})`;
+      } else {
+        pagWrap.classList.add("hidden");
+      }
+    }
+
+    function renderBasketPage() {
+      const wrap = document.getElementById("basketPageContent");
+      const items = BOOKS.filter(b => basketSet.has(b.id));
+
+      if (items.length === 0) {
+        wrap.innerHTML = `
+          <div class="panel-box" style="text-align:center;padding:42px 16px;">
+            <div style="font-size:36px;margin-bottom:10px;">🧺</div>
+            <h3 class="serif" style="font-size:17px;margin-bottom:6px;">대여 바구니가 비어 있습니다</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">도서 목록에서 <strong>+ 바구니</strong> 버튼을 눌러 도서관 방문 리스트를 만들어 보세요.</p>
+            <button class="btn-primary" onclick="switchTab('all')">도서 둘러보기</button>
+          </div>
+        `;
+        return;
+      }
+
+      const counts = {};
+      items.forEach(b => b.libs.forEach(lid => { counts[lid] = (counts[lid] || 0) + 1; }));
+      const top6 = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+
+      wrap.innerHTML = `
+        <div class="panel-box" style="background:var(--gold-soft);border-color:#E8D5A3;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <h2 class="serif" style="font-size:17px;color:#8A5A00;">🏆 담은 책(${items.length}권) 기준 추천 방문 도서관 TOP 6</h2>
+            <div class="no-print" style="display:flex;gap:6px;">
+              <button class="btn-primary" style="font-size:12px;padding:6px 11px;" onclick="copyBasketText()">📋 리스트 복사</button>
+              <button class="btn-secondary" style="font-size:12px;padding:6px 11px;" onclick="window.print()">🖨️ 인쇄</button>
+              <button class="btn-secondary" style="font-size:12px;padding:6px 11px;" onclick="clearBasket()">비우기</button>
+            </div>
+          </div>
+          <div class="pill-wrap">
+            ${top6.map(([lid, cnt], idx) => {
+              const lib = LIBRARIES[lid];
+              return `<a href="${lib.url}" target="_blank" rel="noopener noreferrer" class="lib-tag-btn ${lib.dist}" style="padding:6px 10px;font-size:12px;">${idx + 1}위 ${lib.name} (${cnt}/${items.length}권) ↗</a>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <h3 class="serif" style="font-size:16px;color:var(--forest);margin-bottom:10px;">📋 대여 체크리스트 (${items.length}권)</h3>
+          ${items.map((b, i) => {
+            const safeTitle = b.title.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+            const arTxt = b.ar !== null ? ` · AR ${b.ar.toFixed(1)}` : "";
+            return `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--parchment);">
+                <div onclick="openDetailModal('${b.id}')" style="cursor:pointer;">
+                  <div style="font-size:14px;font-weight:700;">☐ ${i + 1}. ${b.title}</div>
+                  <div style="font-size:12px;color:var(--muted);">${b.author} · ${b.age}${arTxt} · ${b.src}</div>
+                </div>
+                <div class="no-print" style="display:flex;gap:4px;flex-shrink:0;">
+                  <button class="lib-tag-btn songpa" style="padding:5px 8px;" onclick="openLibWithTitle('${b.libs[0]}','${safeTitle}')">검색 ↗</button>
+                  <button style="color:var(--muted);padding:4px 7px;font-weight:700;" onclick="toggleBasket('${b.id}')">✕</button>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function renderLibraryGuide() {
+      const districts = [
+        { key: "songpa", title: "🟢 송파구 주요 도서관 (4곳)" },
+        { key: "gangnam", title: "🔵 강남구 주요 도서관 (4곳)" },
+        { key: "seocho", title: "🟠 서초구 주요 도서관 (4곳)" }
+      ];
+
+      document.getElementById("libGuideContainer").innerHTML = districts.map(d => {
+        const libs = LIB_ORDER.map(id => LIBRARIES[id]).filter(l => l.dist === d.key);
+        return `
+          <div class="panel-box">
+            <h3 class="serif" style="font-size:16px;color:var(--forest);">${d.title}</h3>
+            <div class="lib-guide-grid">
+              ${libs.map(lib => {
+                const isFav = favLibSet.has(lib.id);
+                const cnt = BOOKS.filter(b => b.libs.includes(lib.id)).length;
+                return `
+                  <div class="lib-card ${isFav ? "fav" : ""}">
+                    <div>
+                      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        <strong style="font-size:14px;">${lib.name}</strong>
+                        <button class="dist-pill ${isFav ? "act-fav" : ""}" onclick="toggleFavLib('${lib.id}')">${isFav ? "⭐ 단골" : "☆ 단골"}</button>
+                      </div>
+                      <p style="font-size:12px;color:var(--muted);margin-top:4px;">${lib.desc}</p>
+                    </div>
+                    <div style="display:flex;gap:6px;margin-top:6px;">
+                      <a class="btn-secondary" style="flex:1;font-size:12px;padding:6px 8px;" href="${lib.url}" target="_blank" rel="noopener noreferrer">홈페이지 ↗</a>
+                      <button class="btn-primary" style="flex:1;font-size:12px;padding:6px 8px;" onclick="filterByGuideLib('${lib.id}')">소장 도서 (${cnt})</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 7. USER ACTIONS, DETAIL MODAL & MANUAL BACKUP
+    // =========================================================================
+    function toggleRead(id) {
+      if (readSet.has(id)) { readSet.delete(id); showToast("읽은 책 체크를 해제했습니다."); }
+      else { readSet.add(id); showToast("읽은 책으로 클라우드에 저장했습니다! 🌿"); }
+      persistState(true);
+    }
+
+    function toggleBasket(id) {
+      if (basketSet.has(id)) { basketSet.delete(id); showToast("대여 바구니에서 뺐습니다."); }
+      else { basketSet.add(id); showToast("대여 바구니에 저장했습니다! 🧺"); }
+      persistState(true);
+    }
+
+    function toggleFavLib(id) {
+      if (favLibSet.has(id)) { favLibSet.delete(id); showToast(`${LIBRARIES[id].short} 단골 지정을 해제했습니다.`); }
+      else { favLibSet.add(id); showToast(`${LIBRARIES[id].short}을(를) 단골 도서관으로 저장했습니다! ⭐`); }
+      persistState(true);
+    }
+
+    function dismissBanner() {
+      bannerDismissed = true;
+      persistState(true);
+    }
+
+    function reopenBanner() {
+      bannerDismissed = false;
+      persistState(true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filterByGuideLib(id) {
+      fDist = LIBRARIES[id].dist;
+      fLib = id;
+      switchTab("all");
+      showToast(`${LIBRARIES[id].short} 소장 유력 도서를 표시합니다.`);
+    }
+
+    function openDetailModal(id) {
+      const b = BOOKS.find(x => x.id === id);
+      if (!b) return;
+      activeBookId = id;
+
+      document.getElementById("mBadges").innerHTML = `
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#FFF;">${b.id}</span>
+        ${b.ar !== null ? `<span class="tag" style="background:#FFF;color:var(--forest);">AR ${b.ar.toFixed(1)}</span>` : ""}
+        <span class="tag" style="background:var(--gold);color:#FFF;">${b.age}</span>
+        <span class="tag" style="background:rgba(255,255,255,0.2);color:#FFF;">${b.cat} · ${b.mode}</span>
+      `;
+      document.getElementById("mTitle").textContent = b.title;
+      document.getElementById("mAuthor").textContent = `${b.author} · 출처: ${b.src}`;
+      document.getElementById("mReason").textContent = b.reason;
+      document.getElementById("mNarration").textContent = `"${b.narration}"`;
+
+      const srcInfo = SOURCES[b.src];
+      const srcLink = document.getElementById("mSourceLink");
+      srcLink.href = srcInfo.url;
+      srcLink.textContent = `${srcInfo.label} 바로가기 ↗`;
+
+      const safeTitle = b.title.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+      document.getElementById("mLibBtns").innerHTML = b.libs.map(lid => {
+        const lib = LIBRARIES[lid];
+        return `<button class="lib-tag-btn ${lib.dist}" style="padding:6px 10px;font-size:12px;" onclick="openLibWithTitle('${lid}','${safeTitle}')">${lib.name} ↗</button>`;
+      }).join("");
+
+      document.getElementById("mMemo").value = memoMap[id] || "";
+      document.getElementById("memoSavedMsg").textContent = "클라우드 자동 저장";
+      updateDetailButtons(id);
+
+      lockPageScroll();
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function updateDetailButtons(id) {
+      const rBtn = document.getElementById("mReadBtn");
+      const bBtn = document.getElementById("mBasketBtn");
+      const isRead = readSet.has(id);
+      const isBasket = basketSet.has(id);
+      rBtn.textContent = isRead ? "✓ 읽은 책 완료" : "○ 읽은 책 체크";
+      rBtn.onclick = () => toggleRead(id);
+      bBtn.textContent = isBasket ? "🧺 바구니에서 빼기" : "+ 대여 바구니 담기";
+      bBtn.onclick = () => toggleBasket(id);
+    }
+
+    function onMemoInput() {
+      if (!activeBookId) return;
+      memoMap[activeBookId] = document.getElementById("mMemo").value;
+      document.getElementById("memoSavedMsg").textContent = "저장중...";
+      persistState(false);
+    }
+
+    function closeDetailModal() {
+      dismissMobileKeyboard();
+      document.getElementById("detailModal").classList.remove("open");
+      activeBookId = null;
+      unlockPageScroll(false);
+    }
+
+    function clearBasket() {
+      if (basketSet.size === 0) return;
+      basketSet.clear();
+      persistState(true);
+      showToast("대여 바구니를 비웠습니다.");
+    }
+
+    function copyBasketText() {
+      const items = BOOKS.filter(b => basketSet.has(b.id));
+      if (items.length === 0) { showToast("복사할 도서가 없습니다."); return; }
+      let txt = `[샬롯 메이슨 살아있는 책 대여 리스트 - 총 ${items.length}권]\n\n`;
+      items.forEach((b, i) => {
+        const arStr = b.ar !== null ? ` / AR ${b.ar.toFixed(1)}` : "";
+        txt += `${i + 1}. ${b.title} (${b.author} / ${b.age}${arStr} / ${b.src})\n`;
+      });
+      copyText(txt);
+      showToast("대여 리스트가 클립보드에 복사되었습니다!");
+    }
+
+    function exportBackupJson() {
+      const data = {
+        readBooks: [...readSet],
+        basket: [...basketSet],
+        favLibraries: [...favLibSet],
+        notes: memoMap,
+        bannerDismissed: bannerDismissed
+      };
+      const jsonStr = JSON.stringify(data, null, 2);
+      document.getElementById("backupJsonArea").value = jsonStr;
+      copyText(jsonStr);
+      showToast("내 독서 기록 JSON이 클립보드에 복사되었습니다!");
+    }
+
+    function importBackupJson() {
+      const raw = document.getElementById("backupJsonArea").value.trim();
+      if (!raw) {
+        showToast("복원할 JSON 텍스트를 먼저 붙여넣어 주세요.");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        loadDataIntoState(parsed);
+        persistState(true);
+        showToast("백업 데이터를 성공적으로 복원했습니다!");
+      } catch (e) {
+        showToast("올바른 JSON 형식이 아닙니다. 다시 확인해 주세요.");
+      }
+    }
+
+    // =========================================================================
+    // 8. TABS, DRAWER & EVENTS
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      visibleLimit = 30;
+      closeFilterDrawer();
+      document.querySelectorAll("#tabStrip .tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+
+      const isCatalog = (tab === "all" || tab === "en" || tab === "ko" || tab === "read");
+      document.getElementById("catalogSection").classList.toggle("hidden", !isCatalog);
+      document.getElementById("filterPanel").classList.toggle("hidden", !isCatalog);
+      document.getElementById("mobileFilterBtn").classList.toggle("hidden", !isCatalog);
+      document.getElementById("workspace").classList.toggle("has-sidebar", isCatalog);
+      document.getElementById("basketSection").classList.toggle("hidden", tab !== "basket");
+      document.getElementById("librariesSection").classList.toggle("hidden", tab !== "libraries");
+
+      if (tab === "libraries") renderLibraryGuide();
+      else if (tab === "basket") renderBasketPage();
+      else renderCatalog();
+    }
+
+    function openFilterDrawer() {
+      document.getElementById("mobileFilterBtn").classList.remove("pulse-hint");
+      lockPageScroll();
+      document.getElementById("filterPanel").classList.add("open");
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function closeFilterDrawer() {
+      document.getElementById("filterPanel").classList.remove("open");
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      unlockPageScroll(false);
+    }
+
+    function loadMore() { visibleLimit += 30; renderCatalog(); }
+    function showAll() { visibleLimit = BOOKS.length; renderCatalog(); }
+
+    // Expose functions for inline HTML handlers
+    Object.assign(window, {
+      switchTab, openFilterDrawer, closeFilterDrawer, setDistrict, toggleLibChip,
+      onFilterChange, onSortChange, resetFilters, removeChip, loadMore, showAll,
+      openLibWithTitle, searchIntegrated, toggleRead, toggleBasket, toggleFavLib,
+      filterByGuideLib, openDetailModal, closeDetailModal, onMemoInput,
+      clearBasket, copyBasketText, dismissBanner, reopenBanner,
+      exportBackupJson, importBackupJson,
+      openAuthModal, closeAuthModal, switchAuthTab, handleAuthSubmit,
+      logoutLibrary, switchRecentLibrary, copyAutoLoginLink,
+      retryCloudConnect, copySyncCode, applySyncCode,
+      applyDriveUrl, copyAppsScriptCode, copyDriveConfigSnippet, syncFromDriveNow
+    });
+
+    // Auto-pull latest record when returning to this tab on another device
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && activeLibrary && cloudState === "connected") {
+        syncFromDriveNow(true);
+      }
+    });
+
+    // Repaint sticky top bar when mobile virtual keyboard opens/closes
+    if (window.visualViewport) {
+      let lastVvHeight = window.visualViewport.height;
+      window.visualViewport.addEventListener("resize", () => {
+        const currH = window.visualViewport.height;
+        if (currH > lastVvHeight + 80 && !hasAnyOverlayOpen()) {
+          forceTopBarRepaint();
+        }
+        lastVvHeight = currH;
+      });
+    }
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    searchInput.addEventListener("input", e => {
+      query = e.target.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle("hidden", query.length === 0);
+      visibleLimit = 30;
+      if (currentTab === "libraries" || currentTab === "basket") switchTab("all");
+      else renderCatalog();
+    });
+    clearSearchBtn.addEventListener("click", () => {
+      query = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderCatalog();
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeDetailModal();
+        closeAuthModal();
+        closeFilterDrawer();
+      }
+    });
+
+    // Initial render + start cloud sync
+    applyGoogleSitesEmbedLayout();
+    applyStateToUI();
+    initCloudSync();
+  </script>
+</body>
+</html>
